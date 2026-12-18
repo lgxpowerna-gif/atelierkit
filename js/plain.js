@@ -111,11 +111,11 @@
     var call = o.name + (o.family === "NPT" ? " NPT" : o.family === "BSPP" ? " BSP" : "");
     var action = en(lang)
       ? "Drill with a " + sized + " bit, then tap " + call + "."
-      : "Prends la mèche " + sized + ". Taraude " + call + ".";
+      : "Mèche " + sized + ". Taraudage " + call + ".";
     if (pipe) {
       action += en(lang)
         ? " No clearance hole: this is not a bolt."
-        : " Pas de trou de passage : c'est du pipe, pas une vis.";
+        : " Pas de trou de passage : filetage de tuyauterie, pas une vis.";
     }
     return { bit: o.shop, action: action };
   }
@@ -136,7 +136,7 @@
       : "";
     var action = en(lang)
       ? "Pull a " + sized + " drill. The " + bolt + " bolt passes through. Do not tap this hole. " + fit + " fit." + usual
-      : "Prends la mèche " + sized + ". La vis " + bolt + " passe. Taraude pas ce trou. Jeu " + fit + "." + usual;
+      : "Mèche " + sized + ". La vis " + bolt + " passe librement. Ne pas tarauder ce trou. Jeu " + fit + "." + usual;
     return {
       bit: metric ? hit.drill : hit.drill + (en(lang) ? " in" : " po"),
       action: action
@@ -153,11 +153,11 @@
       var near = both(o.bitInches, lang);
       action = en(lang)
         ? "You asked for " + asked + ". Closest letter or number bit: " + name + " (" + near + "). This is not the tap drill and not the clearance hole. To cut a thread, open Taps."
-        : "Tu as demandé " + asked + ". La mèche (drill) la plus proche : " + name + " (" + near + "). C'est pas la mèche de taraud, pis c'est pas le trou de passage. Pour un filet, ouvre Tarauds.";
+        : "Tu as demandé " + asked + ". La mèche la plus proche : " + name + " (" + near + "). Ce n'est pas la mèche de taraud, ni le trou de passage. Pour un filetage, ouvrez Tarauds.";
     } else {
       action = en(lang)
         ? "Bit " + name + ": " + asked + ". This is not the tap drill and not the clearance hole. To cut a thread, open Taps. To let a bolt through, open Clearance."
-        : "Mèche " + name + " : " + asked + ". C'est pas la mèche de taraud, pis c'est pas le trou de passage. Pour un taraud, ouvre Tarauds. Pour une vis qui passe, ouvre Passage.";
+        : "Mèche " + name + " : " + asked + ". Ce n'est pas la mèche de taraud, ni le trou de passage. Pour un taraud, ouvrez Tarauds. Pour une vis qui passe, ouvrez Passage.";
     }
     return { bit: name, action: action };
   }
@@ -172,15 +172,15 @@
     if (!o.close) {
       action = en(lang)
         ? "Not within 1.5 mm (off by " + o.distanceMm + " mm). Check in or mm, and measure on the threads, not in the groove. Closest: " + name + ", thread " + thread + "."
-        : "C'est loin (" + o.distanceMm + " mm). Vérifie po ou mm. Mesure sur le filet, pas dans le fond. Le plus proche : " + name + ", filet " + thread + ".";
+        : "Écart de " + o.distanceMm + " mm. Vérifiez po ou mm, et mesurez sur le filet. Le plus proche : " + name + ", filetage " + thread + ".";
     } else if (o.many) {
       action = en(lang)
         ? "Several fittings are close. Look at the nose before you pull a part: pointed = JIC, flat with a ring = ORFS, tapered = NPT. Closest: " + name + ", thread " + thread + "."
-        : "Sors le plus proche : " + name + ", filet " + thread + ". Y'en a d'autres. Regarde le bout : pointu = JIC, plat avec O-ring = ORFS, cône = NPT.";
+        : "Plusieurs raccords correspondent. Vérifiez le nez : pointu = JIC, plat avec joint = ORFS, conique = NPT. Le plus proche : " + name + ", filetage " + thread + ".";
     } else {
       action = en(lang)
         ? "Pull: " + name + ", thread " + thread + "."
-        : "Sors le fitting : " + name + ", filet " + thread + ".";
+        : "Raccord : " + name + ", filetage " + thread + ".";
     }
     return { bit: bit, action: action };
   }
@@ -190,7 +190,7 @@
     var bit = (en(lang) ? "Dash " : "Numéro ") + o.dash;
     var action = en(lang)
       ? "Hose " + o.tube + ". Pull dash " + o.dash + ", then check the nose. " + o.note
-      : "Boyau " + o.tube + ". Sors le dash " + o.dash + ", pis check le bout. " + o.note;
+      : "Boyau " + o.tube + ". Dash " + o.dash + ". Vérifiez le nez. " + o.note;
     return { bit: bit, action: action };
   }
 
@@ -208,13 +208,13 @@
 
   function emptyHint(kind, lang) {
     var fr = {
-      "bad-measure": "Je lis pas ça. Essaie 0.562 po, 14.3 mm ou 9/16. Le point ou la virgule, les deux marchent. Pour un filet comme 1/4-20 ou M10x1.5, ouvre Tarauds.",
-      drill: "Je lis pas cette grosseur. Essaie 0.250 po, 5/32 ou 6.5 mm. Pour un taraud, ouvre Tarauds. Pour une vis qui passe, ouvre Passage.",
-      "drill-thread": "Ça a l'air d'un filet, pas d'une mèche. Ouvre Tarauds pour 1/4-20, M10x1.5 ou 3/8 NPT. Pour une vis qui passe, ouvre Passage.",
-      oring: "Pas de dash exact. Essaie 214 sans le tiret, ou prends l'épaisseur (souvent 1/8 po sur un boyau).",
-      fitting: "Rien avec tous ces mots. Essaie un seul : JIC, ORFS, NPT, 90, bride ou bouchon. Ou un numéro comme 2404.",
-      "clear-missing": "Pas dans la table, pis on devine pas de mèche. Essaie 1/4 po, 3/8 po, 1/2 po, M6, M8 ou M10. #12, 9/16 po, 11/16 po, 2 po, NPT et BSP, c'est pas des vis ici.",
-      "clear-aside": "Pas de mèche devinée pour #12, 9/16 po, 11/16 po, 2 po, NPT ou BSP. Pour du pipe, ouvre Tarauds."
+      "bad-measure": "Mesure illisible. Essayez 0.562 po, 14.3 mm ou 9/16. Le point et la virgule sont acceptés. Pour un filetage comme 1/4-20 ou M10x1.5, ouvrez Tarauds.",
+      drill: "Mesure illisible. Essayez 0.250 po, 5/32 ou 6.5 mm. Pour un taraud, ouvrez Tarauds. Pour une vis qui passe, ouvrez Passage.",
+      "drill-thread": "Cela ressemble à un filetage, pas à une mèche. Ouvrez Tarauds pour 1/4-20, M10x1.5 ou 3/8 NPT. Pour une vis qui passe, ouvrez Passage.",
+      oring: "Aucun dash exact. Essayez 214 sans le tiret, ou choisissez la section (souvent 1/8 po sur un boyau).",
+      fitting: "Aucun raccord ne contient tous ces mots. Essayez un seul : JIC, ORFS, NPT, 90, bride ou bouchon. Ou un numéro comme 2404.",
+      "clear-missing": "Absent de la table. Aucune mèche n'est estimée. Essayez 1/4 po, 3/8 po, 1/2 po, M6, M8 ou M10. #12, 9/16 po, 11/16 po, 2 po, NPT et BSP ne sont pas des vis ici.",
+      "clear-aside": "Aucune mèche estimée pour #12, 9/16 po, 11/16 po, 2 po, NPT ou BSP. Pour la tuyauterie, ouvrez Tarauds."
     };
     var english = {
       "bad-measure": "Can't read that measurement. Try 0.562 in, 14.3 mm or 9/16. Dot and comma both work. For a thread such as 1/4-20 or M10x1.5, open Taps.",
@@ -232,8 +232,8 @@
   function fitAdvice(fit, lang) {
     var fr = {
       close: "Jeu serré (H12) : peu de jeu. Les trous sont alignés, souvent percés ensemble.",
-      normal: "Jeu normal (H13) : choix habituel au shop. Laisse-le si on t'a rien dit d'autre.",
-      loose: "Jeu large, aussi appelé libre (H14) : plus de jeu. Peinture, trous un peu croches, montage sur le tas."
+      normal: "Jeu normal (H13) : choix habituel. À conserver si aucune autre consigne n'est donnée.",
+      loose: "Jeu large, aussi appelé libre (H14) : plus de jeu. Peinture, trous légèrement décalés, montage au chantier."
     };
     var english = {
       close: "Close fit (H12): little play. Holes line up, often drilled together.",
@@ -259,15 +259,15 @@
       ];
     }
     return [
-      { word: "Taraud", plain: "Le taraud (tap) coupe le filet dans le trou. Tu perces d'abord avec la mèche (drill), pis tu passes le taraud." },
-      { word: "Passage", plain: "Trou de passage (clearance) : plus grand que la vis, sans filet. La vis passe au travers." },
-      { word: "Pas", plain: "L'écart entre les filets. 1/4-20, c'est 20 filets par pouce. M10×1.5, c'est 1,5 mm entre les filets. Le pas change la mèche de taraud, pas le trou de passage." },
-      { word: "NPT", plain: "Filet de pipe américain, en cône. Plus tu visses, plus ça serre. C'est pas un bolt. Mélange pas ça avec du BSP." },
-      { word: "BSP", plain: "Filet de pipe gaz, souvent droit (BSPP) avec un joint plat. Un NPT scelle pas bien dans un BSP." },
-      { word: "Section (CS)", plain: "L'épaisseur du rond du O-ring. Mesure ça en premier. 1/8 po, c'est courant sur les boyaux." },
+      { word: "Taraud", plain: "Le taraud coupe le filet dans le trou. On perce d'abord, puis on passe le taraud." },
+      { word: "Passage", plain: "Trou de passage : plus grand que la vis, sans filet. La vis traverse." },
+      { word: "Pas", plain: "L'écart entre les filets. 1/4-20 signifie 20 filets par pouce. M10×1.5 signifie 1,5 mm entre les filets. Le pas change la mèche de taraud, pas le trou de passage." },
+      { word: "NPT", plain: "Filetage de tuyauterie américain, conique. Il serre en vissant. Ce n'est pas une vis. Ne pas le mélanger avec le BSP." },
+      { word: "BSP", plain: "Filetage de tuyauterie gaz, souvent droit (BSPP), avec un joint plat. Un NPT n'étanche pas correctement dans un BSP." },
+      { word: "Section (CS)", plain: "Épaisseur du tore du joint torique. À mesurer en premier. 1/8 po est courant sur les boyaux." },
       { word: "Jeu serré", plain: "Peu de jeu. Les trous sont alignés, souvent percés ensemble." },
-      { word: "Jeu normal", plain: "Le choix habituel au shop. Laisse Normal si on t'a rien dit." },
-      { word: "Jeu large", plain: "Plus de jeu (aussi appelé libre). Peinture, trous un peu croches, montage sur le tas." }
+      { word: "Jeu normal", plain: "Le choix habituel. Laisse Normal si aucune autre consigne n'est donnée." },
+      { word: "Jeu large", plain: "Plus de jeu (aussi appelé libre). Peinture, trous légèrement décalés, montage au chantier." }
     ];
   }
 

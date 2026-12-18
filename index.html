@@ -3,206 +3,162 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AtelierKit — connexions hydrauliques</title>
+<title>AtelierKit — raccords, tarauds, joints AS568</title>
 <link rel="canonical" href="https://atelierkit.faitle.net/" />
-<meta name="description" content="Au shop : quelle mèche prendre, quel fitting sortir. Essai de 30 jours." />
+<meta name="description" content="Identification de raccord, tarauds et mèches, trous de passage, joints toriques AS568, convertisseur po/mm. Essai de 30 jours." />
 <link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#1c1915" />
+<meta name="theme-color" content="#10151b" />
 <link rel="icon" href="/icons/icon-192.png" />
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
-<style>
-:root{--bg:#efeae2;--ink:#1c1915;--muted:#6d655c;--line:#d9d0c4;--card:#fffdf9;--accent:#9a4f12;--hi:#fff4df}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif}
-button,input,select{font-family:inherit}
-header{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#1c1915;color:#f6f1ea;position:sticky;top:0;z-index:4}
-.brand{font-weight:600}.brand span{color:#e2a322}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav button{background:transparent;color:#f6f1ea;border:0;padding:8px 10px;border-radius:8px;cursor:pointer}
-nav button.on{background:#e2a322;color:#1c1406}
-.headtools{margin-left:auto;display:flex;gap:6px;align-items:center}
-#lang,#guidebtn{background:transparent;color:#f6f1ea;border:1px solid #4a433b;border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:600}
-.why{margin:0 0 8px;font-size:15px;line-height:1.35}
-.ex{margin:2px 0 0;color:var(--muted);font-size:13px}
-.guide{margin:0 0 12px;border-color:#e2a322}
-.guide ol{margin:8px 0 0;padding-left:1.25em}
-.guide li{margin:6px 0;font-size:16px;line-height:1.4}
-.guide-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#guidedismiss{border:0;background:#e2a322;color:#1c1406;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}
-.advanced{margin-top:8px}
-.advanced summary,.lexicon summary{cursor:pointer;font-weight:600;padding:10px 0}
-.lexicon{margin-top:12px}
-.lexicon dt{font-weight:600;margin-top:10px}
-.lexicon dd{margin:2px 0 0;color:var(--ink);line-height:1.4}
-.give > span{font-size:13px;opacity:.85}
-.give b .bit{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.give b .do{display:block;font-size:26px;font-weight:600;line-height:1.3;margin-top:2px}
-.ask h1{font-size:32px;line-height:1.15;margin:0 0 8px}
-.routes{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.routes[hidden]{display:none !important}
-body.home nav{display:none}
-.routes button{min-height:64px;font-size:18px;text-align:left;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:600}
-.routes button small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:4px}
-.routes button.back{min-height:44px;background:transparent}
-.example{margin-top:8px}
-nav button{min-height:36px}
-main{max-width:1080px;margin:0 auto;padding:16px 16px 48px}
-.panel{display:none}.panel.on{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.lead{margin:0 0 10px;color:var(--muted)}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{display:block;font-size:14px;color:var(--muted);margin:8px 0 4px}
-input,select{width:100%;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px;font-size:20px;font-family:"IBM Plex Mono",monospace}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.chips button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 12px;min-height:36px;cursor:pointer}.chips button svg{width:78px;height:42px;background:transparent}
-.chips button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
-.give{background:#1c1915;color:#f6f1ea;border-radius:12px;padding:14px 16px;margin-top:12px}
-.give b{display:block;font-size:22px;margin-top:4px}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-.cols article{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
-.cols article.sel{background:var(--hi);border-color:var(--accent)}
-.cols .k{font-size:12px;color:var(--muted)}
-.cols .v{font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:600}
-.idgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.idgrid button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px;cursor:pointer;text-align:left}
-.idgrid button.on{outline:2px solid var(--accent)}
-.idgrid svg{width:100%;height:92px;display:block}
-.readout{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:12px}
-.big{font-family:"IBM Plex Mono",monospace;font-size:40px;line-height:1;font-weight:600}
-.subn{color:var(--muted);margin-top:6px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
-tr.sel{background:var(--hi)} tr{cursor:pointer}
-.drillgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
-.drillgrid button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 4px;cursor:pointer;text-align:center}
-.drillgrid button small{display:block;color:var(--muted);font-size:11px}
-.drillgrid button.on{background:#1e4d5c;color:#fff;border-color:#1e4d5c}
-.fits{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;margin-top:12px}
-.fits article{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.part{width:100%;height:150px;object-fit:contain;display:block;background:#fff}.meta{font-size:16px;font-weight:600}
-.fits div{padding:8px 10px 10px}
-.code{font-family:"IBM Plex Mono",monospace;font-weight:600}
-.meta{color:var(--muted);font-size:12px}
-footer{padding:18px;color:var(--muted);font-size:12px;text-align:center}
-footer a{color:var(--muted)}
-@media(max-width:720px){.pair,.cols,.readout{grid-template-columns:1fr}.idgrid{grid-template-columns:1fr 1fr}.big{font-size:28px}header{flex-wrap:wrap}#lang{margin-left:0}}
-.help{display:inline-grid;place-items:center;width:28px;height:28px;margin-left:6px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--accent);font-size:14px;font-weight:700;cursor:pointer;vertical-align:middle}
-dialog{border:0;border-radius:14px;padding:0;max-width:420px;width:calc(100% - 32px);background:#fffdf9;color:#1c1915}
-dialog::backdrop{background:#1c191544}
-dialog header{background:#1c1915;color:#f6f1ea;border-radius:14px 14px 0 0}
-dialog p{margin:0;padding:16px;line-height:1.45}
-dialog button{margin:0 16px 16px;border:0;background:#e2a322;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer}
-.search{font-size:16px}
-@media(max-width:800px){.pair,.readout,.cols,.idgrid{grid-template-columns:1fr 1fr}.big{font-size:30px}}
-.triple{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-body.bench-mode .panel.bench-stack{display:block;margin-bottom:12px}
-body.bench-mode .panel.bench-stack > .card{margin-top:0}
-.bench-label{display:none;font-size:13px;font-weight:600;color:var(--accent);margin:0 0 8px;text-transform:uppercase;letter-spacing:.04em}
-body.bench-mode .bench-label{display:block}
-#tapclearbtn,#cleartapbtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600}
-.give b.locked{font-size:16px;font-weight:500;line-height:1.35}
-.give b.locked a{color:#e2a322}
-#otable a,#fits .locked-note a,#taptable a{color:var(--accent);font-weight:600}
-#pay a.btn{display:inline-block;margin-top:4px;background:#e2a322;color:#1c1406;text-decoration:none;border-radius:8px;padding:10px 14px;font-weight:600}
-#fits .locked-note{margin:0 0 10px}
-.backhome{display:inline-flex;align-items:center;min-height:44px;margin:0 0 12px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:16px;cursor:pointer}
-.morelinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.morelinks button,.morelinks a{background:transparent;border:0;color:var(--accent);font-weight:600;font-size:16px;padding:8px 4px;cursor:pointer;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
-h2.task{font-size:26px;line-height:1.2;margin:0 0 8px}
-@media(max-width:720px){
-  nav button:not([data-tab="start"]){display:none}
-  .triple,.pair,.readout,.cols{grid-template-columns:1fr}
-  nav button,#lang,#guidebtn,.chips button,#tapclearbtn,#cleartapbtn,#guidedismiss,.backhome,dialog button{min-height:44px;padding:10px 12px}
-  #guidedismiss{width:100%}
-  .guide-top{flex-wrap:wrap}
-  .help{width:36px;height:36px;font-size:16px}
-  input,select{min-height:48px}
-  .drillgrid button{min-height:44px;font-size:16px}
-  .give b .do{font-size:22px}
-  .ask h1{font-size:26px}
-  .routes button{min-height:72px}
-}
-</style>
+<link rel="stylesheet" href="/css/shell.css" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<header>
-  <div class="brand"><span>AK</span> AtelierKit</div>
-  <nav>
-    <button class="on" data-tab="start" data-fr="Accueil" data-en="Home">Accueil</button>
-    <button data-tab="desk" data-fr="Fitting" data-en="Fitting">Fitting</button>
-    <button data-tab="oring" data-fr="O-ring" data-en="O-ring">O-ring</button>
-    <button data-tab="tap" data-fr="Taraud" data-en="Tap">Taraud</button>
+<div class="shell">
+<aside>
+  <a class="brand" href="/"><b>AtelierKit</b><small>Comptoir hydraulique et usinage</small></a>
+  <nav id="toolnav">
+    <button class="on" data-tab="start" data-fr="Outils" data-en="Tools">Outils</button>
+    <button data-tab="desk" data-fr="Identification" data-en="Identify">Identification</button>
+    <button data-tab="tap" data-fr="Tarauds" data-en="Taps">Tarauds</button>
     <button data-tab="clear" data-fr="Passage" data-en="Clearance">Passage</button>
+    <button data-tab="oring" data-fr="Joints" data-en="O-rings">Joints</button>
     <button data-tab="convert" data-fr="po / mm" data-en="in / mm">po / mm</button>
-    <button data-tab="fit" data-fr="Numéro" data-en="Number">Numéro</button>
-    <button data-tab="drill" data-fr="Mèche" data-en="Drill">Mèche</button>
+    <button data-tab="fit" data-fr="Catalogue" data-en="Catalog">Catalogue</button>
+    <button data-tab="drill" data-fr="Calibre" data-en="Gauge">Calibre</button>
   </nav>
-  <div class="headtools">
-    <button type="button" id="guidebtn" data-fr="Aide" data-en="Help">Aide</button>
-    <button id="lang">EN</button>
+  <div class="sidefoot">
+    <a href="/tarifs" data-fr="Pro · 9 $/mois ou 79 $/an" data-en="Pro · $9/mo or $79/yr">Pro · 9 $/mois ou 79 $/an</a>
+    <a href="/guides" data-fr="Guides techniques" data-en="Technical guides">Guides techniques</a>
   </div>
-</header>
+</aside>
+<div class="stage">
+  <div class="toolbar">
+    <input id="jump" list="jumplist" autocomplete="off" placeholder="1/4-20, M10, 214, JIC" aria-label="Recherche rapide" />
+    <datalist id="jumplist">
+      <option value="Identification de raccord"></option>
+      <option value="Tarauds et mèches"></option>
+      <option value="Trous de passage"></option>
+      <option value="Joints toriques (AS568)"></option>
+      <option value="Convertisseur po / mm"></option>
+      <option value="Catalogue raccords"></option>
+      <option value="Calibre de mèches"></option>
+      <option value="1/4-20"></option>
+      <option value="1/4-28"></option>
+      <option value="M8"></option>
+      <option value="M10"></option>
+      <option value="3/8 NPT"></option>
+      <option value="214"></option>
+      <option value="2404"></option>
+    </datalist>
+    <button type="button" id="guidebtn" data-fr="Aide" data-en="Help">Aide</button>
+    <button type="button" id="lang">EN</button>
+  </div>
+  <div class="statusbar">
+    <p id="trialnote"></p>
+    <p id="offlinepro" class="ex" hidden data-fr="Mode hors ligne actif sur cet appareil." data-en="Offline mode is active on this device.">Mode hors ligne actif sur cet appareil.</p>
+    <p id="offlinenote" class="lead" hidden data-fr="Hors ligne. Sans abonnement, les réponses restent fermées. L'essai de 30 jours compte seulement en ligne." data-en="Offline. Without a subscription, answers stay closed. The 30-day trial counts online only.">Hors ligne. Sans abonnement, les réponses restent fermées. L'essai de 30 jours compte seulement en ligne.</p>
+  </div>
+  <div id="pay" class="card" style="display:none">
+    <b data-fr="L'essai de 30 jours est fini." data-en="The 30-day trial is over.">L'essai de 30 jours est fini.</b>
+    <p class="lead" data-fr="Identification, mèches et joints toriques : réservé aux abonnés. Le convertisseur po/mm et les photos du catalogue restent accessibles." data-en="Identification, drills and O-rings are for subscribers. The inch/mm converter and catalog photos stay available.">Identification, mèches et joints toriques : réservé aux abonnés. Le convertisseur po/mm et les photos du catalogue restent accessibles.</p>
+    <div class="price"><span><b>9 $</b> / mois</span><span><b>79 $</b> / an</span></div>
+    <p><a class="btn" href="/tarifs" data-fr="Voir les abonnements" data-en="See the plans">Voir les abonnements</a></p>
+  </div>
 <main>
   <section class="panel" id="start">
     <div class="card ask">
-      <h1 data-fr="T'as quoi en main?" data-en="What have you got?">T'as quoi en main?</h1>
-      <p class="lead" data-fr="Pogne une job. La bande noire te dit quoi prendre." data-en="Pick a job. The black bar tells you what to grab.">Pogne une job. La bande noire te dit quoi prendre.</p>
+      <h1 data-fr="Outils d'atelier" data-en="Shop tools">Outils d'atelier</h1>
+      <p class="lead" data-fr="Une question, un résultat. La bande noire donne la pièce ou la mèche." data-en="One question, one result. The black bar names the part or the drill.">Une question, un résultat. La bande noire donne la pièce ou la mèche.</p>
       <div class="routes" id="routes">
-        <button type="button" data-go="desk"><span data-fr="J'ai un raccord, c'est quoi?" data-en="I've got a fitting. What is it?">J'ai un raccord, c'est quoi?</span><small data-fr="Fitting en main. Tu mesures le filet. Exemple : 0.562 po." data-en="Fitting in hand. You measure the thread. Example: 0.562 in.">Fitting en main. Tu mesures le filet. Exemple : 0.562 po.</small></button>
-        <button type="button" data-go="oring"><span data-fr="Quel O-ring il me faut?" data-en="Which O-ring do I need?">Quel O-ring il me faut?</span><small data-fr="Joint torique (O-ring). Exemple : dash 214." data-en="O-ring. Example: dash 214.">Joint torique (O-ring). Exemple : dash 214.</small></button>
-        <button type="button" data-go="tap"><span data-fr="Quelle mèche pour ce taraud?" data-en="Which drill for this tap?">Quelle mèche pour ce taraud?</span><small data-fr="Foret / mèche (drill) avant le taraud (tap). Exemple : 1/4-20." data-en="Drill before the tap. Example: 1/4-20.">Foret / mèche (drill) avant le taraud (tap). Exemple : 1/4-20.</small></button>
-        <button type="button" data-go="clear"><span data-fr="Quel trou de passage pour ma vis?" data-en="What clearance hole for my bolt?">Quel trou de passage pour ma vis?</span><small data-fr="La vis passe, tu taraude pas. Exemple : 1/4 po." data-en="The bolt passes through. You don't tap. Example: 1/4 in.">La vis passe, tu taraude pas. Exemple : 1/4 po.</small></button>
+        <button type="button" data-go="desk"><span data-fr="Identification de raccord" data-en="Fitting identification">Identification de raccord</span><small data-fr="Mâle ou femelle, diamètre sur le filet. Exemple : 0.562 po." data-en="Male or female, diameter on the thread. Example: 0.562 in.">Mâle ou femelle, diamètre sur le filet. Exemple : 0.562 po.</small></button>
+        <button type="button" data-go="tap"><span data-fr="Tarauds et mèches" data-en="Taps and drills">Tarauds et mèches</span><small data-fr="Mèche avant taraudage. Exemple : 1/4-20 ou M10x1.5." data-en="Drill before tapping. Example: 1/4-20 or M10x1.5.">Mèche avant taraudage. Exemple : 1/4-20 ou M10x1.5.</small></button>
+        <button type="button" data-go="clear"><span data-fr="Trous de passage" data-en="Clearance holes">Trous de passage</span><small data-fr="La vis traverse, sans filet. Exemple : 1/4 po ou M8." data-en="The bolt passes through, no thread. Example: 1/4 in or M8.">La vis traverse, sans filet. Exemple : 1/4 po ou M8.</small></button>
+        <button type="button" data-go="oring"><span data-fr="Joints toriques (AS568)" data-en="O-rings (AS568)">Joints toriques (AS568)</span><small data-fr="Dash, section, ID et OD. Exemple : 214." data-en="Dash, cross-section, ID and OD. Example: 214.">Dash, section, ID et OD. Exemple : 214.</small></button>
       </div>
       <div class="morelinks">
-        <button type="button" data-go="convert" data-fr="Pouces ou mm?" data-en="Inches or mm?">Pouces ou mm?</button>
-        <button type="button" data-go="fit" data-fr="J'ai le numéro du fitting" data-en="I have the fitting number">J'ai le numéro du fitting</button>
-        <button type="button" data-go="drill" data-fr="Juste le nom d'une mèche" data-en="Just the drill name">Juste le nom d'une mèche</button>
-        <a href="/guides" data-fr="Guides (mèche M8, JIC, O-ring)" data-en="Guides (M8 drill, JIC, O-ring)">Guides (mèche M8, JIC, O-ring)</a>
+        <button type="button" data-go="convert" data-fr="Convertisseur po / mm" data-en="Inch / mm converter">Convertisseur po / mm</button>
+        <button type="button" data-go="fit" data-fr="Catalogue raccords" data-en="Fitting catalog">Catalogue raccords</button>
+        <button type="button" data-go="drill" data-fr="Calibre de mèches" data-en="Drill gauge">Calibre de mèches</button>
+        <a href="/guides" data-fr="Guides (M8, JIC, AS568)" data-en="Guides (M8, JIC, AS568)">Guides (M8, JIC, AS568)</a>
       </div>
     </div>
     <details class="card guide" id="guide">
       <summary data-fr="Comment ça marche" data-en="How it works">Comment ça marche</summary>
+      <p class="why" data-fr="À quoi ça sert : sortir la bonne pièce ou la bonne mèche, sans calculatrice." data-en="What it's for: pull the right part or the right drill, without a calculator.">À quoi ça sert : sortir la bonne pièce ou la bonne mèche, sans calculatrice.</p>
       <ol>
-        <li data-fr="Pogne la job. Un seul écran s'ouvre." data-en="Pick the job. One screen opens.">Pogne la job. Un seul écran s'ouvre.</li>
-        <li data-fr="L'exemple est déjà fait. Change pour ta taille : 1/4-20, M10x1.5, 3/8 NPT ou 0.250 po." data-en="The example is already done. Change it to your size: 1/4-20, M10x1.5, 3/8 NPT or 0.250 in.">L'exemple est déjà fait. Change pour ta taille : 1/4-20, M10x1.5, 3/8 NPT ou 0.250 po.</li>
-        <li data-fr="Lis la bande noire. C'est ça que tu prends. Le reste, c'est du détail." data-en="Read the black bar. That's what you grab. The rest is detail.">Lis la bande noire. C'est ça que tu prends. Le reste, c'est du détail.</li>
+        <li data-fr="Choisissez l'outil. Un seul écran s'ouvre." data-en="Pick the tool. One screen opens.">Choisissez l'outil. Un seul écran s'ouvre.</li>
+        <li data-fr="L'exemple est déjà calculé. Remplacez-le par votre taille : 1/4-20, M10x1.5, 3/8 NPT ou 0.250 po." data-en="The example is already calculated. Replace it with your size: 1/4-20, M10x1.5, 3/8 NPT or 0.250 in.">L'exemple est déjà calculé. Remplacez-le par votre taille : 1/4-20, M10x1.5, 3/8 NPT ou 0.250 po.</li>
+        <li data-fr="Lisez la bande noire. C'est la pièce ou la mèche à prendre." data-en="Read the black bar. That is the part or the drill to pull.">Lisez la bande noire. C'est la pièce ou la mèche à prendre.</li>
       </ol>
-      <p class="ex"><a href="#lexicon" data-fr="Mots du comptoir" data-en="Shop words">Mots du comptoir</a></p>
-      <button type="button" id="guidedismiss" data-fr="J'ai compris" data-en="Got it">J'ai compris</button>
+      <p class="ex"><a href="#lexicon" data-fr="Lexique technique" data-en="Technical glossary">Lexique technique</a></p>
+      <button type="button" id="guidedismiss" data-fr="Fermer l'aide" data-en="Close help">Fermer l'aide</button>
     </details>
   </section>
+
   <section class="panel" id="desk">
     <div class="card">
-      <button type="button" class="backhome" data-fr="← Accueil" data-en="← Home">← Accueil</button>
-      <div class="bench-label" data-fr="Fitting en main" data-en="Fitting in hand">Fitting en main</div>
-      <h2 class="task" data-fr="J'ai un raccord, c'est quoi?" data-en="I've got a fitting. What is it?">J'ai un raccord, c'est quoi?</h2>
-      <p class="why" data-fr="À quoi ça sert : trouver le fitting quand t'as pas le numéro." data-en="What it's for: name the fitting when you don't have the number.">À quoi ça sert : trouver le fitting quand t'as pas le numéro.</p>
-      <div class="give"><span data-fr="Quelle pièce je sors" data-en="Which part I pull">Quelle pièce je sors</span><b id="odgive">—</b></div>
-      <p class="lead"><span data-fr="Mâle : le filet est dehors. Femelle : le filet est dedans. Mesure sur le filet, pas dans le fond." data-en="Male: thread is outside. Female: thread is inside. Measure on the thread, not in the bottom.">Mâle : le filet est dehors. Femelle : le filet est dedans. Mesure sur le filet, pas dans le fond.</span> <button class="help" data-help="sex">?</button></p>
+      <div class="bench-label" data-fr="Identification de raccord" data-en="Fitting identification">Identification de raccord</div>
+      <h2 class="task" data-fr="Identification de raccord" data-en="Fitting identification">Identification de raccord</h2>
+      <p class="why" data-fr="Diamètre mesuré sur le filet, puis le nez de la pièce." data-en="Diameter measured on the thread, then the nose of the part.">Diamètre mesuré sur le filet, puis le nez de la pièce.</p>
+      <div class="give"><span data-fr="Quelle pièce je sors" data-en="Which part I pull">Quelle pièce je sors</span><b id="odgive"><span class="bit">En attente</span><span class="do">Entrez le diamètre mesuré sur le filet.</span></b></div>
+      <div class="schemes" aria-label="Mesure OD, ID et pas">
+        <figure>
+          <svg viewBox="0 0 160 88" role="img" aria-label="Diamètre extérieur, mâle">
+            <polyline fill="none" stroke="#12181f" stroke-width="2" points="8,58 28,58 36,28 52,58 60,28 76,58 84,28 100,58 120,58"/>
+            <line x1="36" y1="72" x2="100" y2="72" stroke="#8a5a12" stroke-width="1.5"/>
+            <line x1="36" y1="66" x2="36" y2="78" stroke="#8a5a12" stroke-width="1.5"/>
+            <line x1="100" y1="66" x2="100" y2="78" stroke="#8a5a12" stroke-width="1.5"/>
+            <text x="46" y="84" fill="#8a5a12" font-size="11" font-family="IBM Plex Sans, sans-serif">OD</text>
+          </svg>
+          <figcaption>Mâle. OD sur le filet.</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 160 88" role="img" aria-label="Diamètre intérieur, femelle">
+            <path d="M16 58 h22 l8-26 h16 l8 26 h16 l8-26 h16 l8 26 h22" fill="none" stroke="#12181f" stroke-width="2"/>
+            <line x1="46" y1="42" x2="114" y2="42" stroke="#8a5a12" stroke-width="1.5"/>
+            <line x1="46" y1="36" x2="46" y2="48" stroke="#8a5a12" stroke-width="1.5"/>
+            <line x1="114" y1="36" x2="114" y2="48" stroke="#8a5a12" stroke-width="1.5"/>
+            <text x="72" y="32" fill="#8a5a12" font-size="11" font-family="IBM Plex Sans, sans-serif">ID</text>
+          </svg>
+          <figcaption>Femelle. ID dans le filet.</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 160 88" role="img" aria-label="Pas, filets par pouce">
+            <polyline fill="none" stroke="#12181f" stroke-width="2" points="12,62 32,62 44,30 64,62 76,30 96,62 108,30 128,62 148,62"/>
+            <line x1="44" y1="22" x2="76" y2="22" stroke="#8a5a12" stroke-width="1.5"/>
+            <line x1="44" y1="16" x2="44" y2="28" stroke="#8a5a12" stroke-width="1.5"/>
+            <line x1="76" y1="16" x2="76" y2="28" stroke="#8a5a12" stroke-width="1.5"/>
+            <text x="86" y="26" fill="#8a5a12" font-size="11" font-family="IBM Plex Sans, sans-serif">1 pas</text>
+          </svg>
+          <figcaption>TPI. Filets sur 1 po.</figcaption>
+        </figure>
+      </div>
+      <p class="ex">Pointu = JIC. Face plate avec joint = ORFS. Cône = NPT. O-ring à la base = ORB.</p>
+      <p class="lead"><span data-fr="Mâle : le filet est à l'extérieur. Femelle : le filet est à l'intérieur." data-en="Male: the thread is outside. Female: the thread is inside.">Mâle : le filet est à l'extérieur. Femelle : le filet est à l'intérieur.</span> <button type="button" class="help" data-help="sex">?</button></p>
       <div class="chips" id="sex">
-        <button class="on" data-s="M" data-fr="mâle" data-en="male">mâle</button>
-        <button data-s="F" data-fr="femelle" data-en="female">femelle</button>
+        <button type="button" class="on" data-s="M" data-fr="Mâle" data-en="Male">Mâle</button>
+        <button type="button" data-s="F" data-fr="Femelle" data-en="Female">Femelle</button>
       </div>
       <div class="pair">
-        <div><label id="odlabel"><span id="odlabtext" data-fr="Mesure dehors, sur le filet" data-en="Measure outside, on the thread">Mesure dehors, sur le filet</span> <button class="help" data-help="od">?</button></label><input id="od" inputmode="decimal" value="0.562" placeholder="0.562 po" /><p class="ex" data-fr="Exemple déjà là : 0.562 po. Efface, mets ta mesure." data-en="Example already in: 0.562 in. Clear it and type yours.">Exemple déjà là : 0.562 po. Efface, mets ta mesure.</p></div>
-        <div><label><span data-fr="Filets sur 1 po (ex. 18). Laisse vide si tu sais pas." data-en="Threads per inch (ex. 18). Leave empty if you don't know.">Filets sur 1 po (ex. 18). Laisse vide si tu sais pas.</span> <button class="help" data-help="tpi">?</button></label><input id="tpi" inputmode="decimal" placeholder="18" /></div>
+        <div><label id="odlabel"><span id="odlabtext" data-fr="Diamètre extérieur sur le filet" data-en="Outside diameter on the thread">Diamètre extérieur sur le filet</span> <button type="button" class="help" data-help="od">?</button></label><input id="od" inputmode="decimal" value="0.562" placeholder="0.562 po" /></div>
+        <div><label><span data-fr="Filets par pouce (TPI), ex. 18" data-en="Threads per inch (TPI), ex. 18">Filets par pouce (TPI), ex. 18</span> <button type="button" class="help" data-help="tpi">?</button></label><input id="tpi" inputmode="decimal" placeholder="18" /></div>
       </div>
       <div class="chips" id="odunit">
-        <button class="on" data-u="po">po</button>
-        <button data-u="mm">mm</button>
+        <button type="button" class="on" data-u="po">po</button>
+        <button type="button" data-u="mm">mm</button>
       </div>
       <div id="odhits"></div>
     </div>
     <details class="card advanced" style="margin-top:12px">
-      <summary data-fr="On t'a dit une grosseur, pas le fitting" data-en="They told you a size, not the fitting">On t'a dit une grosseur, pas le fitting</summary>
-      <p class="lead"><span data-fr="Un 1/2 po, ça peut être le boyau ou le filet. Regarde le bout avant de sortir la pièce." data-en="1/2 in can be the hose or the thread. Look at the nose before you pull the part.">Un 1/2 po, ça peut être le boyau ou le filet. Regarde le bout avant de sortir la pièce.</span> <button class="help" data-help="said">?</button></p>
+      <summary data-fr="Taille de boyau, sans numéro de pièce" data-en="Hose size, without a part number">Taille de boyau, sans numéro de pièce</summary>
+      <p class="lead"><span data-fr="Un 1/2 po peut être le boyau ou le filetage. Vérifiez le nez avant de sortir la pièce." data-en="1/2 in can be the hose or the thread. Check the nose before you pull the part.">Un 1/2 po peut être le boyau ou le filetage. Vérifiez le nez avant de sortir la pièce.</span> <button type="button" class="help" data-help="said">?</button></p>
       <label data-fr="taille demandée" data-en="size given">taille demandée</label>
       <div class="chips" id="said"></div>
-      <div class="give"><span data-fr="Quelle pièce je sors" data-en="Which part I pull">Quelle pièce je sors</span><b id="give">—</b></div>
+      <div class="give"><span data-fr="Quelle pièce je sors" data-en="Which part I pull">Quelle pièce je sors</span><b id="give"><span class="bit">En attente</span><span class="do">Choisissez une taille de boyau.</span></b></div>
       <div class="cols" id="deskcols"></div>
-      <h3><span data-fr="C'est quoi le bout?" data-en="What's the nose?">C'est quoi le bout?</span> <button class="help" data-help="end">?</button></h3>
+      <h3><span data-fr="Nez du raccord" data-en="Fitting nose">Nez du raccord</span> <button type="button" class="help" data-help="end">?</button></h3>
       <div class="idgrid" id="idgrid"></div>
       <p id="idtext" class="lead"></p>
     </details>
@@ -210,15 +166,14 @@ h2.task{font-size:26px;line-height:1.2;margin:0 0 8px}
 
   <section class="panel" id="convert">
     <div class="card">
-      <button type="button" class="backhome" data-fr="← Accueil" data-en="← Home">← Accueil</button>
       <div class="bench-label" data-fr="po / mm" data-en="in / mm">po / mm</div>
-      <h2 class="task" data-fr="Pouces ou millimètres?" data-en="Inches or millimetres?">Pouces ou millimètres?</h2>
-      <p class="why" data-fr="À quoi ça sert : passer de po à mm, sans calculatrice." data-en="What it's for: turn inches into mm, no calculator.">À quoi ça sert : passer de po à mm, sans calculatrice.</p>
+      <h2 class="task" data-fr="Convertisseur po / mm" data-en="Inch / mm converter">Convertisseur po / mm</h2>
+      <p class="why" data-fr="Pouces, millimètres, fraction et pieds, dans les deux sens." data-en="Inches, millimetres, fraction and feet, both ways.">Pouces, millimètres, fraction et pieds, dans les deux sens.</p>
       <div class="readout">
         <div><div class="big" id="bigmm">25.400 mm</div><div class="subn" id="bigin">1.0000 po</div></div>
         <div><div class="big" id="bigfrac">1"</div><div class="subn" id="bigft">0 pi 1 po</div></div>
       </div>
-      <p class="lead"><span data-fr="Exemple déjà là : 1-1/2 po. Écris en mm, en pouces ou en pieds. Le point ou la virgule, les deux marchent." data-en="Example already in: 1-1/2 in. Type mm, inches or feet. Dot or comma, both work.">Exemple déjà là : 1-1/2 po. Écris en mm, en pouces ou en pieds. Le point ou la virgule, les deux marchent.</span> <button class="help" data-help="convert">?</button></p>
+      <p class="lead"><span data-fr="Le point et la virgule sont acceptés. Exemple chargé : 1-1/2 po." data-en="Dot and comma both work. Example loaded: 1-1/2 in.">Le point et la virgule sont acceptés. Exemple chargé : 1-1/2 po.</span> <button type="button" class="help" data-help="convert">?</button></p>
       <div class="triple">
         <div><label data-fr="pieds" data-en="feet">pieds</label><input id="feet" inputmode="decimal" value="0" placeholder="2" /></div>
         <div><label data-fr="pouces" data-en="inches">pouces</label><input id="inch" value="1-1/2" placeholder="1-1/2" /></div>
@@ -230,101 +185,96 @@ h2.task{font-size:26px;line-height:1.2;margin:0 0 8px}
 
   <section class="panel" id="clear">
     <div class="card">
-      <button type="button" class="backhome" data-fr="← Accueil" data-en="← Home">← Accueil</button>
-      <div class="bench-label" data-fr="Trou de passage (clearance)" data-en="Clearance hole">Trou de passage (clearance)</div>
-      <h2 class="task" data-fr="Quel trou de passage pour ta vis?" data-en="What clearance hole for your bolt?">Quel trou de passage pour ta vis?</h2>
-      <p class="why" data-fr="À quoi ça sert : la mèche (drill) pour que la vis passe. Tu taraude pas." data-en="What it's for: the drill so the bolt passes through. You don't tap.">À quoi ça sert : la mèche (drill) pour que la vis passe. Tu taraude pas.</p>
-      <p class="ex" data-fr="Exemple déjà là : vis 1/4 po, jeu normal. Change la grosseur en bas." data-en="Example already in: 1/4 in bolt, normal fit. Change the size below.">Exemple déjà là : vis 1/4 po, jeu normal. Change la grosseur en bas.</p>
-      <div class="give"><span data-fr="Quelle mèche je prends" data-en="Which bit I take">Quelle mèche je prends</span><b id="clearbig">—</b></div>
+      <div class="bench-label" data-fr="Trous de passage" data-en="Clearance holes">Trous de passage</div>
+      <h2 class="task" data-fr="Trous de passage" data-en="Clearance holes">Trous de passage</h2>
+      <p class="why" data-fr="Mèche de passage : la vis traverse. Ce trou ne se taraude pas." data-en="Clearance drill: the bolt passes through. This hole is not tapped.">Mèche de passage : la vis traverse. Ce trou ne se taraude pas.</p>
+      <div class="give"><span data-fr="Quelle mèche je prends" data-en="Which bit I take">Quelle mèche je prends</span><b id="clearbig"><span class="bit">En attente</span><span class="do">Choisissez le diamètre de la vis.</span></b></div>
       <p class="subn" id="clearfitnote"></p>
       <p class="meta" data-fr="Tailles courantes" data-en="Common sizes">Tailles courantes</p>
       <div class="chips" id="clearcommon"></div>
       <div class="chips" id="clearfam">
-        <button class="on" data-f="IN" data-fr="UNC / UNF" data-en="UNC / UNF">UNC / UNF</button>
-        <button data-f="MM" data-fr="Métrique" data-en="Metric">Métrique</button>
+        <button type="button" class="on" data-f="IN" data-fr="UNC / UNF" data-en="UNC / UNF">UNC / UNF</button>
+        <button type="button" data-f="MM" data-fr="Métrique" data-en="Metric">Métrique</button>
       </div>
       <div class="pair">
-        <div><label data-fr="Grosseur de la vis (ex. 1/4 ou M10)" data-en="Bolt size (ex. 1/4 or M10)">Grosseur de la vis (ex. 1/4 ou M10)</label><select id="clearsize"></select></div>
+        <div><label data-fr="Diamètre de la vis (ex. 1/4 ou M10)" data-en="Bolt diameter (ex. 1/4 or M10)">Diamètre de la vis (ex. 1/4 ou M10)</label><select id="clearsize"></select></div>
         <div>
-          <label data-fr="Jeu du trou. Si on t'a rien dit : normal." data-en="Hole fit. If nobody said: normal.">Jeu du trou. Si on t'a rien dit : normal.</label>
+          <label data-fr="Jeu. Sans consigne : normal." data-en="Fit. If unspecified: normal.">Jeu. Sans consigne : normal.</label>
           <div class="chips" id="clearfit">
-            <button data-fit="close" data-fr="serré" data-en="close">serré</button>
-            <button class="on" data-fit="normal" data-fr="normal" data-en="normal">normal</button>
-            <button data-fit="loose" data-fr="large" data-en="loose">large</button>
+            <button type="button" data-fit="close" data-fr="Serré" data-en="Close">Serré</button>
+            <button type="button" class="on" data-fit="normal" data-fr="Normal" data-en="Normal">Normal</button>
+            <button type="button" data-fit="loose" data-fr="Large" data-en="Loose">Large</button>
           </div>
         </div>
       </div>
+      <div class="cols" id="clearcols"></div>
+      <p class="meta">Mèche de passage</p>
+      <div class="tablewrap"><table id="cleartable"></table></div>
       <details class="advanced">
-        <summary data-fr="Plus de détails" data-en="More detail">Plus de détails</summary>
+        <summary data-fr="Détail et sources" data-en="Detail and sources">Détail et sources</summary>
         <p class="subn" id="clearsub"></p>
-        <div class="cols" id="clearcols"></div>
         <p class="meta" id="clearmissing"></p>
-      </details>
-      <p class="meta" hidden>Mèche de passage</p>
-      <details class="advanced">
-        <summary data-fr="D'où viennent les chiffres" data-en="Where the numbers come from">D'où viennent les chiffres</summary>
         <p class="meta" id="clearsource"></p>
       </details>
-      <p><button type="button" id="cleartapbtn" data-goto="tap" data-fr="Mèche pour tarauder (tap) cette vis" data-en="Drill to tap this bolt">Mèche pour tarauder (tap) cette vis</button></p>
+      <p><button type="button" id="cleartapbtn" data-goto="tap" data-fr="Mèche avant taraud pour cette vis" data-en="Tap drill for this bolt">Mèche avant taraud pour cette vis</button></p>
     </div>
   </section>
 
   <section class="panel" id="tap">
     <div class="card">
-      <button type="button" class="backhome" data-fr="← Accueil" data-en="← Home">← Accueil</button>
-      <div class="bench-label" data-fr="Mèche avant le taraud (tap)" data-en="Drill before the tap">Mèche avant le taraud (tap)</div>
-      <h2 class="task" data-fr="Quelle mèche pour ce taraud?" data-en="Which drill for this tap?">Quelle mèche pour ce taraud?</h2>
-      <p class="why" data-fr="À quoi ça sert : le foret / la mèche (drill) avant de passer le taraud (tap). C'est pas le trou de passage." data-en="What it's for: the drill before you run the tap. Not the clearance hole.">À quoi ça sert : le foret / la mèche (drill) avant de passer le taraud (tap). C'est pas le trou de passage.</p>
-      <p class="ex" data-fr="Exemple déjà là : 1/4-20. Change le taraud en bas." data-en="Example already in: 1/4-20. Change the tap below.">Exemple déjà là : 1/4-20. Change le taraud en bas.</p>
-      <div class="give"><span data-fr="Quelle mèche je prends" data-en="Which bit I take">Quelle mèche je prends</span><b id="tapbig">—</b></div>
+      <div class="bench-label" data-fr="Tarauds et mèches" data-en="Taps and drills">Tarauds et mèches</div>
+      <h2 class="task" data-fr="Tarauds et mèches" data-en="Taps and drills">Tarauds et mèches</h2>
+      <p class="why" data-fr="Mèche avant taraud. Ce n'est pas le trou de passage." data-en="Drill before the tap. This is not the clearance hole.">Mèche avant taraud. Ce n'est pas le trou de passage.</p>
+      <div class="give"><span data-fr="Quelle mèche je prends" data-en="Which bit I take">Quelle mèche je prends</span><b id="tapbig"><span class="bit">En attente</span><span class="do">Choisissez le taraud.</span></b></div>
       <p class="subn" id="tapintent"></p>
       <p class="meta" data-fr="Tailles courantes" data-en="Common sizes">Tailles courantes</p>
       <div class="chips" id="tapcommon"></div>
       <div class="chips" id="fams"></div>
-      <p class="meta"><span data-fr="Gros = bolt ordinaire (UNC). Fin = filet fin (UNF). Le pas change la mèche." data-en="Coarse = ordinary bolt (UNC). Fine = fine thread (UNF). Pitch changes the drill.">Gros = bolt ordinaire (UNC). Fin = filet fin (UNF). Le pas change la mèche.</span> <button class="help" data-help="fams">?</button></p>
+      <p class="meta"><span data-fr="UNC = pas gros. UNF = pas fin. Le pas change la mèche." data-en="UNC = coarse. UNF = fine. Pitch changes the drill.">UNC = pas gros. UNF = pas fin. Le pas change la mèche.</span> <button type="button" class="help" data-help="fams">?</button></p>
       <div class="pair">
-        <div><label><span data-fr="Taraud (tap), ex. 1/4-20" data-en="Tap, ex. 1/4-20">Taraud (tap), ex. 1/4-20</span> <button class="help" data-help="threadname">?</button></label><select id="thread"></select></div>
+        <div><label><span data-fr="Taraud, ex. 1/4-20" data-en="Tap, ex. 1/4-20">Taraud, ex. 1/4-20</span> <button type="button" class="help" data-help="threadname">?</button></label><select id="thread"></select></div>
         <div>
-          <details class="advanced">
-            <summary data-fr="% de filet — laisse 75" data-en="Thread percent — leave 75">% de filet — laisse 75</summary>
-            <label><span data-fr="Laisse 75. C'est le trou qu'on perce d'habitude." data-en="Leave 75. That's the usual hole.">Laisse 75. C'est le trou qu'on perce d'habitude.</span> <button class="help" data-help="pct">?</button></label>
-            <input id="pct" type="number" min="50" max="100" value="75" placeholder="75" />
-          </details>
+          <label for="tapq" data-fr="Filtrer le tableau" data-en="Filter the table">Filtrer le tableau</label>
+          <input id="tapq" class="search" placeholder="Filtrer" />
         </div>
       </div>
+      <details class="advanced">
+        <summary data-fr="% de filet — laisser 75" data-en="Percent of thread — leave 75">% de filet — laisser 75</summary>
+        <label><span data-fr="75 % est le perçage courant avant taraudage." data-en="75% is the usual hole before tapping.">75 % est le perçage courant avant taraudage.</span> <button type="button" class="help" data-help="pct">?</button></label>
+        <input id="pct" type="number" min="50" max="100" value="75" placeholder="75" />
+      </details>
+      <p class="meta">Mèche avant taraud</p>
+      <div class="tablewrap"><table id="taptable"></table></div>
       <p><button type="button" id="tapclearbtn" data-fr="Trou de passage pour cette vis" data-en="Clearance hole for this bolt">Trou de passage pour cette vis</button></p>
       <details class="advanced">
-        <summary data-fr="Plus de détails" data-en="More detail">Plus de détails</summary>
+        <summary data-fr="Schéma" data-en="Diagram">Schéma</summary>
         <p class="subn" id="tapsub"></p>
-        <p class="meta">Mèche avant taraud</p>
-        <div style="overflow:auto;margin-top:8px"><table id="taptable"></table></div>
       </details>
     </div>
   </section>
 
   <section class="panel" id="drill">
     <div class="card">
-      <button type="button" class="backhome" data-fr="← Accueil" data-en="← Home">← Accueil</button>
-      <h2 class="task" data-fr="C'est quelle mèche (drill)?" data-en="Which drill is that?">C'est quelle mèche (drill)?</h2>
-      <p class="why" data-fr="À quoi ça sert : le nom de la mèche (lettre ou numéro) le plus proche de ta mesure." data-en="What it's for: the letter or number drill closest to your size.">À quoi ça sert : le nom de la mèche (lettre ou numéro) le plus proche de ta mesure.</p>
-      <div class="give"><span data-fr="Quelle mèche je prends" data-en="Which bit I take">Quelle mèche je prends</span><b id="drillbig">—</b></div>
-      <p class="lead"><span data-fr="C'est pas la mèche de taraud, pis c'est pas le trou de passage. Exemple déjà là : 5/32. Tu peux écrire 0.250 po ou 6.5 mm." data-en="Not the tap drill, and not the clearance hole. Example already in: 5/32. You can type 0.250 in or 6.5 mm.">C'est pas la mèche de taraud, pis c'est pas le trou de passage. Exemple déjà là : 5/32. Tu peux écrire 0.250 po ou 6.5 mm.</span> <button class="help" data-help="drill">?</button></p>
-      <label data-fr="Grosseur (ex. 5/32, 0.250 po ou 6.5 mm)" data-en="Size (ex. 5/32, 0.250 in or 6.5 mm)">Grosseur (ex. 5/32, 0.250 po ou 6.5 mm)</label>
+      <h2 class="task" data-fr="Calibre de mèches" data-en="Drill gauge">Calibre de mèches</h2>
+      <p class="why" data-fr="Lettre, numéro ou fraction la plus proche de la mesure. Ni mèche de taraud, ni trou de passage." data-en="Closest letter, number or fraction to the measurement. Not a tap drill and not a clearance hole.">Lettre, numéro ou fraction la plus proche de la mesure. Ni mèche de taraud, ni trou de passage.</p>
+      <div class="give"><span data-fr="Quelle mèche je prends" data-en="Which bit I take">Quelle mèche je prends</span><b id="drillbig"><span class="bit">En attente</span><span class="do">Entrez une mesure, par exemple 0.250 po.</span></b></div>
+      <p class="lead"><span data-fr="Exemple chargé : 5/32. Vous pouvez écrire 0.250 po ou 6.5 mm." data-en="Example loaded: 5/32. You can type 0.250 in or 6.5 mm.">Exemple chargé : 5/32. Vous pouvez écrire 0.250 po ou 6.5 mm.</span> <button type="button" class="help" data-help="drill">?</button></p>
+      <label data-fr="Mesure (ex. 5/32, 0.250 po ou 6.5 mm)" data-en="Size (ex. 5/32, 0.250 in or 6.5 mm)">Mesure (ex. 5/32, 0.250 po ou 6.5 mm)</label>
       <input id="dsize" value="5/32" placeholder="0.250 po" />
       <div class="chips" id="dunit">
-        <button class="on" data-u="po">po</button>
-        <button data-u="mm">mm</button>
+        <button type="button" class="on" data-u="po">po</button>
+        <button type="button" data-u="mm">mm</button>
       </div>
       <p class="meta" data-fr="Tailles courantes" data-en="Common sizes">Tailles courantes</p>
       <div class="chips" id="dfracs"></div>
       <div class="chips" id="dmm"></div>
       <p class="subn" id="drillgap"></p>
       <div class="cols" id="drillcols"></div>
-      <details class="advanced">
-        <summary data-fr="Toutes les lettres et tous les numéros" data-en="Every letter and number">Toutes les lettres et tous les numéros</summary>
-        <h3><span data-fr="Lettres" data-en="Letters">Lettres</span> <button class="help" data-help="letter">?</button></h3>
+      <details class="advanced" open>
+        <summary data-fr="Lettres et numéros" data-en="Letters and numbers">Lettres et numéros</summary>
+        <h3><span data-fr="Lettres" data-en="Letters">Lettres</span> <button type="button" class="help" data-help="letter">?</button></h3>
         <div class="drillgrid" id="letters"></div>
-        <h3><span data-fr="Numéros" data-en="Numbers">Numéros</span> <button class="help" data-help="number">?</button></h3>
+        <h3><span data-fr="Numéros" data-en="Numbers">Numéros</span> <button type="button" class="help" data-help="number">?</button></h3>
         <div class="drillgrid" id="numbers"></div>
       </details>
     </div>
@@ -332,65 +282,75 @@ h2.task{font-size:26px;line-height:1.2;margin:0 0 8px}
 
   <section class="panel" id="oring">
     <div class="card">
-      <button type="button" class="backhome" data-fr="← Accueil" data-en="← Home">← Accueil</button>
-      <div class="bench-label" data-fr="O-ring (joint torique)" data-en="O-ring">O-ring (joint torique)</div>
-      <h2 class="task" data-fr="Quel O-ring il te faut?" data-en="Which O-ring do you need?">Quel O-ring il te faut?</h2>
-      <p class="why" data-fr="À quoi ça sert : le numéro de dash, à partir de l'épaisseur CS du rond." data-en="What it's for: the dash number, from the ring thickness (CS).">À quoi ça sert : le numéro de dash, à partir de l'épaisseur CS du rond.</p>
-      <p class="ex" data-fr="Exemple déjà là : dash 214, épaisseur 1/8 po. Sur un boyau, commence par 1/8 po." data-en="Example already in: dash 214, 1/8 in thick. On a hose, start with 1/8 in.">Exemple déjà là : dash 214, épaisseur 1/8 po. Sur un boyau, commence par 1/8 po.</p>
-      <div class="give"><span data-fr="Quelle pièce je sors" data-en="Which part I pull">Quelle pièce je sors</span><b id="oringbig">—</b></div>
-      <p class="lead"><span data-fr="Mesure l'épaisseur du rond en premier. Le dash, c'est pas la grosseur du boyau." data-en="Measure the ring thickness first. The dash is not the hose size.">Mesure l'épaisseur du rond en premier. Le dash, c'est pas la grosseur du boyau.</span> <button class="help" data-help="oring">?</button></p>
-      <label data-fr="Épaisseur du rond — épaisseur CS (ex. 1/8 po)" data-en="Ring thickness — cross-section CS (ex. 1/8 in)">Épaisseur du rond — épaisseur CS (ex. 1/8 po)</label>
+      <div class="bench-label" data-fr="Joints toriques (AS568)" data-en="O-rings (AS568)">Joints toriques (AS568)</div>
+      <h2 class="task" data-fr="Joints toriques (AS568)" data-en="O-rings (AS568)">Joints toriques (AS568)</h2>
+      <p class="why" data-fr="Numéro de dash à partir de la section (CS), puis ID et OD." data-en="Dash number from the cross-section (CS), then ID and OD.">Numéro de dash à partir de la section (CS), puis ID et OD.</p>
+      <div class="give"><span data-fr="Quelle pièce je sors" data-en="Which part I pull">Quelle pièce je sors</span><b id="oringbig"><span class="bit">En attente</span><span class="do">Choisissez une section ou un numéro de dash.</span></b></div>
+      <figure class="diagram">
+        <svg viewBox="0 0 520 150" role="img" aria-label="Joint torique : CS, ID, OD">
+          <rect width="520" height="150" fill="#fbfcfd"/>
+          <circle cx="90" cy="82" r="34" fill="none" stroke="#12181f" stroke-width="16"/>
+          <line x1="64" y1="82" x2="116" y2="82" stroke="#1d4e89" stroke-width="1.5"/>
+          <line x1="64" y1="76" x2="64" y2="88" stroke="#1d4e89" stroke-width="1.5"/>
+          <line x1="116" y1="76" x2="116" y2="88" stroke="#1d4e89" stroke-width="1.5"/>
+          <text x="80" y="76" fill="#1d4e89" font-size="11" font-family="IBM Plex Sans, sans-serif">ID</text>
+          <line x1="48" y1="28" x2="132" y2="28" stroke="#146c43" stroke-width="1.5"/>
+          <line x1="48" y1="22" x2="48" y2="34" stroke="#146c43" stroke-width="1.5"/>
+          <line x1="132" y1="22" x2="132" y2="34" stroke="#146c43" stroke-width="1.5"/>
+          <text x="78" y="24" fill="#146c43" font-size="11" font-family="IBM Plex Sans, sans-serif">OD</text>
+          <line x1="90" y1="40" x2="90" y2="56" stroke="#8a5a12" stroke-width="2"/>
+          <text x="96" y="52" fill="#8a5a12" font-size="11" font-family="IBM Plex Sans, sans-serif">CS</text>
+          <text x="180" y="48" fill="#31404c" font-size="14" font-family="IBM Plex Sans, sans-serif">OD = ID + 2 × CS</text>
+          <text x="180" y="74" fill="#52606c" font-size="13" font-family="IBM Plex Sans, sans-serif">CS : section du tore</text>
+          <text x="180" y="94" fill="#52606c" font-size="13" font-family="IBM Plex Sans, sans-serif">ID : diamètre intérieur, le trou</text>
+          <text x="180" y="114" fill="#52606c" font-size="13" font-family="IBM Plex Sans, sans-serif">OD : diamètre extérieur</text>
+          <text x="180" y="136" fill="#52606c" font-size="13" font-family="IBM Plex Sans, sans-serif">Le dash n'est pas la taille du boyau.</text>
+        </svg>
+        <figcaption>Exemple 214 : ID 0.984 po, CS 0.139 po (1/8), OD 1.262 po.</figcaption>
+      </figure>
+      <p class="lead"><span data-fr="Mesurez d'abord la section (épaisseur CS). Le dash n'est pas le diamètre du boyau." data-en="Measure the cross-section (CS) first. The dash is not the hose diameter.">Mesurez d'abord la section (épaisseur CS). Le dash n'est pas le diamètre du boyau.</span> <button type="button" class="help" data-help="oring">?</button></p>
+      <label data-fr="Section (CS)" data-en="Cross-section (CS)">Section (CS)</label>
       <div class="chips" id="cs"></div>
       <label data-fr="Numéro de dash (ex. 214)" data-en="Dash number (ex. 214)">Numéro de dash (ex. 214)</label>
       <input id="oq" class="search" value="214" placeholder="214" />
       <div class="chips" id="oringcommon"></div>
-      <details class="advanced">
-        <summary data-fr="J'ai mesuré le O-ring" data-en="I measured the O-ring">J'ai mesuré le O-ring</summary>
-        <div class="pair">
-          <div><label data-fr="Trou du rond, ID (po) ex. 0.984" data-en="Ring hole, ID (in) ex. 0.984">Trou du rond, ID (po) ex. 0.984</label><input id="oid" inputmode="decimal" placeholder="0.984 po" /></div>
-          <div><label data-fr="Dehors du rond, OD (po) ex. 1.262" data-en="Outside of the ring, OD (in) ex. 1.262">Dehors du rond, OD (po) ex. 1.262</label><input id="ood" inputmode="decimal" placeholder="1.262 po" /></div>
-        </div>
-        <p class="meta" data-fr="Les autres dash proches" data-en="Other nearby dashes">Les autres dash proches</p>
-        <table id="otable"></table>
-      </details>
+      <div class="pair">
+        <div><label data-fr="Diamètre intérieur, ID (po)" data-en="Inside diameter, ID (in)">Diamètre intérieur, ID (po)</label><input id="oid" inputmode="decimal" placeholder="0.984 po" /></div>
+        <div><label data-fr="Diamètre extérieur, OD (po)" data-en="Outside diameter, OD (in)">Diamètre extérieur, OD (po)</label><input id="ood" inputmode="decimal" placeholder="1.262 po" /></div>
+      </div>
+      <div class="tablewrap"><table id="otable"></table></div>
     </div>
   </section>
 
   <section class="panel" id="fit">
     <div class="card">
-      <button type="button" class="backhome" data-fr="← Accueil" data-en="← Home">← Accueil</button>
-      <div class="bench-label" data-fr="Numéro de fitting" data-en="Fitting number">Numéro de fitting</div>
-      <h2 class="task" data-fr="J'ai le numéro du fitting" data-en="I have the fitting number">J'ai le numéro du fitting</h2>
-      <p class="why" data-fr="À quoi ça sert : voir le dessin à partir du numéro, ou de mots comme JIC 90." data-en="What it's for: see the picture from the number, or from words like JIC 90.">À quoi ça sert : voir le dessin à partir du numéro, ou de mots comme JIC 90.</p>
-      <p class="lead"><span data-fr="Écris le numéro ou des mots (ex. JIC 90). Tous les mots doivent être sur la fiche. Bouchon trouve aussi plug." data-en="Type the number or words (ex. JIC 90). Every word has to be on the card. Bouchon also finds plug.">Écris le numéro ou des mots (ex. JIC 90). Tous les mots doivent être sur la fiche. Bouchon trouve aussi plug.</span> <button class="help" data-help="fit">?</button></p>
+      <div class="bench-label" data-fr="Catalogue raccords" data-en="Fitting catalog">Catalogue raccords</div>
+      <h2 class="task" data-fr="Catalogue raccords" data-en="Fitting catalog">Catalogue raccords</h2>
+      <p class="why" data-fr="Dessin à partir du numéro de série ou d'un mot : JIC, ORFS, NPT, 90, bride, bouchon." data-en="Picture from the series number or a word: JIC, ORFS, NPT, 90, flange, plug.">Dessin à partir du numéro de série ou d'un mot : JIC, ORFS, NPT, 90, bride, bouchon.</p>
+      <p class="lead"><span data-fr="Tous les mots doivent figurer sur la fiche. « Bouchon » trouve aussi plug." data-en="Every word has to be on the card. “Bouchon” also finds plug.">Tous les mots doivent figurer sur la fiche. « Bouchon » trouve aussi plug.</span> <button type="button" class="help" data-help="fit">?</button></p>
       <label data-fr="Numéro ou nom" data-en="Number or name">Numéro ou nom</label>
       <input id="fq" class="search" placeholder="2404" />
-      <p class="ex" data-fr="Exemple : 2404, ou JIC 90. Vide, y'a pas de dessin. Pogne une famille pour les voir." data-en="Example: 2404, or JIC 90. Empty, no picture. Pick a family to see them.">Exemple : 2404, ou JIC 90. Vide, y'a pas de dessin. Pogne une famille pour les voir.</p>
+      <p class="ex" data-fr="Exemple : 2404 ou JIC 90. Sans recherche, choisissez une famille pour afficher les dessins." data-en="Example: 2404 or JIC 90. With an empty search, pick a family to show the drawings.">Exemple : 2404 ou JIC 90. Sans recherche, choisissez une famille pour afficher les dessins.</p>
       <div class="chips" id="fitquick"></div>
       <div class="chips" id="fitfams"></div>
       <div class="fits" id="fits"></div>
     </div>
   </section>
   <details class="card lexicon" id="lexicon">
-    <summary data-fr="Mots du comptoir" data-en="Shop words">Mots du comptoir</summary>
+    <summary data-fr="Lexique technique" data-en="Technical glossary">Lexique technique</summary>
     <dl id="lexlist"></dl>
   </details>
 </main>
-<footer>AtelierKit · <a href="/guides" data-fr="Guides" data-en="Guides">Guides</a> · <a href="#lexicon" data-fr="Mots du comptoir" data-en="Shop words">Mots du comptoir</a> · <a href="/tarifs" data-fr="Essai de 30 jours, puis 9 $/mois" data-en="30-day trial, then $9/month">Essai de 30 jours, puis 9 $/mois</a> · <a href="https://facturepro.faitle.net">FacturePro</a> · <a href="https://tradequote.faitle.net">TradeQuote</a></footer>
+<footer>AtelierKit · <a href="/guides" data-fr="Guides" data-en="Guides">Guides</a> · <a href="#lexicon" data-fr="Lexique" data-en="Glossary">Lexique</a> · <a href="/tarifs" data-fr="Essai de 30 jours, puis 9 $/mois" data-en="30-day trial, then $9/month">Essai de 30 jours, puis 9 $/mois</a> · <a href="https://facturepro.faitle.net">FacturePro</a> · <a href="https://tradequote.faitle.net">TradeQuote</a></footer>
+</div>
+</div>
 <dialog id="pop">
   <header id="poptitle">Aide</header>
   <p id="popbody"></p>
-  <button id="popclose">Fermer</button>
+  <button type="button" id="popclose" data-fr="Fermer" data-en="Close">Fermer</button>
 </dialog>
-<p id="trialnote" class="lead" style="text-align:center"></p>
-<div id="pay" class="card" style="display:none;margin:16px">
-  <b data-fr="L'essai de 30 jours est fini." data-en="The 30-day trial is over.">L'essai de 30 jours est fini.</b>
-  <p class="lead" data-fr="Le fitting, la mèche et le numéro d'O-ring, c'est pour les abonnés, 9 $ par mois. Les dessins et le po/mm restent gratuits." data-en="The fitting, the drill and the O-ring number are for subscribers, $9 a month. Pictures and in/mm stay free.">Le fitting, la mèche et le numéro d'O-ring, c'est pour les abonnés, 9 $ par mois. Les dessins et le po/mm restent gratuits.</p>
-  <p><a class="btn" href="/tarifs" data-fr="Voir les abonnements" data-en="See the plans">Voir les abonnements</a></p>
-</div>
-<p id="offlinenote" class="lead" hidden style="text-align:center" data-fr="Pas de réseau. Sans abonnement, les réponses restent fermées. L'essai de 30 jours, c'est juste en ligne." data-en="No network. Without a subscription, the answers stay locked. The 30-day trial only counts online.">Pas de réseau. Sans abonnement, les réponses restent fermées. L'essai de 30 jours, c'est juste en ligne.</p>
-<p id="offlinepro" class="ex" hidden style="text-align:center" data-fr="Mode hors ligne (installable) : tu peux garder l'outil sur cet appareil, sans réseau." data-en="Offline mode (installable): you can keep the tool on this device, with no network.">Mode hors ligne (installable) : tu peux garder l'outil sur cet appareil, sans réseau.</p>
 <script src="js/holes.js"></script>
+
 <script src="js/plain.js"></script>
 <script src="js/offline.js"></script>
 <script>
@@ -474,13 +434,22 @@ let odUnit="po";
 let lang=localStorage.getItem("ak-lang")||"fr";
 let src="inch", family="UNC", fittings=[], fitFamilies=[], fitFam="", said=3, idk="jic";
 function tr(fr,en){return lang==="en"?en:fr;}
+function finite(n){const x=Number(n);return Number.isFinite(x)?x:null;}
+function shopText(value, fallback){
+  const fb=fallback||(lang==="en"?"Result unavailable":"Résultat indisponible");
+  if(value==null) return fb;
+  const s=String(value).trim();
+  if(!s||s==="—"||s==="-"||/^(?:null|undefined|\$null|nan)$/i.test(s)) return fb;
+  if(/NaN|undefined|\$null/.test(s)) return fb;
+  return s;
+}
 function setAnswer(id, bit, action){
   const n=document.getElementById(id);
   if(!n) return;
   n.classList.remove("locked");
   n.innerHTML='<span class="bit"></span><span class="do"></span>';
-  n.querySelector(".bit").textContent=bit||"—";
-  n.querySelector(".do").textContent=action||"";
+  n.querySelector(".bit").textContent=shopText(bit, lang==="en"?"No match":"Aucune correspondance");
+  n.querySelector(".do").textContent=shopText(action, lang==="en"?"Check the entry. The result shows here.":"Vérifiez la saisie. Le résultat s'affiche ici.");
 }
 function cardEnd(e){return `<article style="margin-top:8px">${part(e.fam.toLowerCase(),"Droit")}<div class="k">${e.sex==="F"?"femelle":"mâle"} ${e.fam} ${e.dash} · à ${(e.d*IN).toFixed(1)} mm</div><div class="v">${e.thread}</div><div class="meta">${e.tell}</div></article>`;}
 function renderOd(){
@@ -489,11 +458,11 @@ function renderOd(){
   const lab=document.getElementById("odlabtext");
   if(lab){
     lab.textContent=sex==="F"
-      ?tr("Mesure dedans, dans le filet","Measure inside, in the thread")
-      :tr("Mesure dehors, sur le filet","Measure outside, on the thread");
-    lab.dataset.fr="Mesure dedans, dans le filet";
-    lab.dataset.en="Measure inside, in the thread";
-    if(sex!=="F"){lab.dataset.fr="Mesure dehors, sur le filet";lab.dataset.en="Measure outside, on the thread";}
+      ?tr("Diamètre intérieur dans le filet","Inside diameter in the thread")
+      :tr("Diamètre extérieur sur le filet","Outside diameter on the thread");
+    lab.dataset.fr="Diamètre intérieur dans le filet";
+    lab.dataset.en="Inside diameter in the thread";
+    if(sex!=="F"){lab.dataset.fr="Diamètre extérieur sur le filet";lab.dataset.en="Outside diameter on the thread";}
   }
   if(inches==null){
     setAnswer("odgive","—",AKPlain.emptyHint("bad-measure", lang));
@@ -509,7 +478,7 @@ function renderOd(){
   if(!top){setAnswer("odgive","—",AKPlain.emptyHint("bad-measure", lang));document.getElementById("odhits").innerHTML="";return;}
   const job=AKPlain.describeFitting({lang, sex:top.sex, fam:top.fam, dash:top.dash, thread:top.thread, close:hits.length>0, many:hits.length>1, distanceMm:(top.d*IN).toFixed(1)});
   setAnswer("odgive", job.bit, job.action);
-  const pickLabel=hits.length>1?tr("Y'en a plusieurs. Regarde le bout avant.","Several match. Check the nose first."):hits.length?tr("Ça fit.","It fits."):tr("Rien dans 1,5 mm. Vérifie po ou mm.","Nothing within 1.5 mm. Check in or mm.");
+  const pickLabel=hits.length>1?tr("Plusieurs correspondances. Vérifiez le nez.","Several matches. Check the nose."):hits.length?tr("Correspondance","Match"):tr("Rien dans 1,5 mm. Vérifiez po ou mm.","Nothing within 1.5 mm. Check in or mm.");
   const pick=`<label>${pickLabel}</label><select id="odpick">${list.map((e,i)=>`<option value="${i}">${e.fam} ${e.dash} ${e.thread} · ${(e.d*IN).toFixed(1)} mm</option>`).join("")}</select>`;
   document.getElementById("odhits").innerHTML=pick+cardEnd(list[0]);
 }
@@ -519,7 +488,7 @@ function td(major,pitch,pct){return AKHoles.tapDrillDiameter(major,pitch,pct);}
 function table(){return {UNC,UNF,MET,NPT,BSPP}[family];}
 function part(kind, angle){
   const k = (kind||"jic").toLowerCase();
-  let file = "img/jic.jpg", cap = "T1 JIC, T2 NPT · vernier dehors sur le filet";
+  let file = "img/jic.jpg", cap = "T1 JIC, T2 NPT · diamètre extérieur sur le filet";
   if(angle==="90°"){ file="img/elbow.jpg"; cap="coude 90 · T1 JIC, T2 NPT"; }
   else if(angle==="45°"){ file="img/elbow45.jpg"; cap="coude 45 · T1 JIC, T2 NPT"; }
   else if(angle==="Té"){ file="img/tee.jpg"; cap="té · T1 et T3 JIC, T2 NPT"; }
@@ -574,29 +543,49 @@ function renderConv(){
     mm=inch*IN;
     document.getElementById("mm").value=mm.toFixed(3);
   }
-  const feet=Math.floor(inch/12+1e-12), rem=inch-feet*12;
+  const mmN=finite(mm), inN=finite(inch);
+  if(mmN==null||inN==null){
+    document.getElementById("bigmm").textContent=tr("Saisie invalide","Invalid entry");
+    document.getElementById("bigin").textContent=tr("Utilisez un nombre, une fraction ou des mm.","Use a number, a fraction or mm.");
+    document.getElementById("bigfrac").textContent="n/d";
+    document.getElementById("bigft").textContent="";
+    return;
+  }
+  const feet=Math.floor(inN/12+1e-12), rem=inN-feet*12;
   if(src!=="feet") document.getElementById("feet").value=String(feet);
-  document.getElementById("bigmm").textContent=mm.toFixed(3)+" mm";
-  document.getElementById("bigin").textContent=inch.toFixed(4)+" po";
+  document.getElementById("bigmm").textContent=mmN.toFixed(3)+" mm";
+  document.getElementById("bigin").textContent=inN.toFixed(4)+" po";
   document.getElementById("bigfrac").textContent=frac(rem);
   document.getElementById("bigft").textContent=feet+" pi  "+rem.toFixed(3)+" po";
 }
 function renderTap(){
   const rows=table(); const sel=document.getElementById("thread");
   if(sel.options.length!==rows.length) sel.innerHTML=rows.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join("");
-  const i=+sel.value||0, r=rows[i], pct=+document.getElementById("pct").value||75;
+  const i=+sel.value||0, r=rows[i];
+  let pct=finite(document.getElementById("pct").value);
+  if(pct==null||pct<=0) pct=75;
   let inch, shop, calc;
   if(family==="NPT"||family==="BSPP"){inch=r[2];shop=r[1];calc=inch;}
-  else {const pitch=family==="MET"?r[2]:1/r[2];calc=td(r[1],pitch,pct);inch=family==="MET"?calc/IN:calc;shop=family==="MET"?(Math.round(calc*10)/10)+" mm":nearest(inch);}
+  else {
+    const pitch=family==="MET"?r[2]:1/r[2];
+    calc=td(r[1],pitch,pct);
+    inch=family==="MET"?calc/IN:calc;
+    shop=finite(calc)==null?"":(family==="MET"?(Math.round(calc*10)/10)+" mm":nearest(inch));
+  }
   const pipe=family==="NPT"||family==="BSPP";
+  if(finite(inch)==null||finite(calc)==null||!shop){
+    setAnswer("tapbig", tr("Calcul impossible","Cannot calculate"), tr("Entrez un pourcentage de filet, par exemple 75.","Enter a thread percent, for example 75."));
+    document.getElementById("taptable").innerHTML="";
+    return;
+  }
   const job=AKPlain.describeTap({lang, family, name:r[0], shop, inches:inch});
   setAnswer("tapbig", job.bit, job.action);
   const intent=document.getElementById("tapintent");
   if(intent){
     intent.textContent=lang==="fr"
       ?(pipe
-        ?"Pipe (NPT ou BSP). Cette mèche, c'est pour tarauder le pipe. C'est pas un trou de passage."
-        :"Trou plus petit que la vis, avant de passer le taraud (tap). C'est pas le trou de passage.")
+        ?"Tuyauterie (NPT ou BSP). Cette mèche sert au taraudage du tuyau. Pas de trou de passage."
+        :"Trou plus petit que la vis, percé avant le taraudage. Ce n'est pas le trou de passage.")
       :(pipe
         ?"Pipe thread (NPT or BSP). This drill is for tapping the pipe. It is not a bolt clearance hole."
         :"Hole smaller than the bolt, drilled before the internal thread is cut. Nominal diameter is not this drill, and it is not the hole the bolt passes through.");
@@ -620,9 +609,12 @@ function renderTap(){
   document.getElementById("taptable").innerHTML=(lang==="en"?"<tr><th>Thread</th><th>Bit</th><th>mm</th></tr>":"<tr><th>Filet</th><th>Mèche</th><th>mm</th></tr>")+rows.map((row,idx)=>{
     let din,label;
     if(family==="NPT"||family==="BSPP"){din=row[2];label=row[1];}
-    else {const p=family==="MET"?row[2]:1/row[2];const c=td(row[1],p,pct);din=family==="MET"?c/IN:c;label=family==="MET"?(Math.round(c*10)/10)+" mm":nearest(din);}
-    return `<tr class="${idx===i?"sel":""}" data-i="${idx}"><td>${row[0]}</td><td>${label}</td><td>${(din*IN).toFixed(2)}</td></tr>`;
+    else {const p=family==="MET"?row[2]:1/row[2];const c=td(row[1],p,pct);din=family==="MET"?c/IN:c;label=finite(c)==null?"n/d":(family==="MET"?(Math.round(c*10)/10)+" mm":nearest(din));}
+    const mmCell=finite(din)==null?"n/d":(din*IN).toFixed(2);
+    return `<tr class="${idx===i?"sel":""}" data-i="${idx}"><td>${row[0]}</td><td>${label}</td><td>${mmCell}</td></tr>`;
   }).join("");
+  const tq=(document.getElementById("tapq")?.value||"").trim().toLowerCase();
+  if(tq) document.querySelectorAll("#taptable tr[data-i]").forEach(tr=>{tr.hidden=!tr.textContent.toLowerCase().includes(tq);});
 }
 let clearFam="IN";
 let clearFit="normal";
@@ -682,6 +674,17 @@ function renderClearance(){
   const S=lang==="fr"?AKHoles.SOURCES.fr:AKHoles.SOURCES;
   src.textContent=(lang==="fr"?"Sources : ":"Sources: ")+S.metric+" "+S.inch+" "+S.fits+(lang==="fr"?" La formule de taraudage ne donne pas le trou de passage.":" The tapping formula is not used for the clearance hole.");
   document.getElementById("clearmissing").textContent=AKPlain.emptyHint(hit?"clear-aside":"clear-missing", lang);
+  const board=document.getElementById("cleartable");
+  if(board){
+    const head=lang==="fr"
+      ?"<tr><th>Vis</th><th>Nominal</th><th>Serré</th><th>Normal</th><th>Large</th></tr>"
+      :"<tr><th>Bolt</th><th>Nominal</th><th>Close</th><th>Normal</th><th>Loose</th></tr>";
+    board.innerHTML=head+rows.map(row=>{
+      const cell=function(f){return row[f]&&row[f].drill?row[f].drill:"n/d";};
+      const nom=clearFam==="MM"?row.nominal+" mm":Number(row.nominal).toFixed(3)+" po";
+      return `<tr data-key="${row.key}" class="${row.key===sel.value?"sel":""}"><td>${row.key}</td><td>${nom}</td><td>${cell("close")}</td><td>${cell("normal")}</td><td>${cell("loose")}</td></tr>`;
+    }).join("");
+  }
   if(!hit){
     setAnswer("clearbig","—",AKPlain.emptyHint("clear-missing", lang));
     document.getElementById("clearsub").textContent="";
@@ -701,7 +704,7 @@ function renderClearance(){
     :"Nominal diameter "+hit.key+" = "+(hit.family==="MM"?hit.nominal+" mm":hit.nominal.toFixed(3)+" in")+". That is not the clearance drill. "+clearThreads(hit)+".";
   if(hit.family==="MM"){
     sub+=lang==="fr"
-      ?" Prends la mèche de passage en millimètres. Remplace pas ça par une lettre ou une fraction."
+      ?" Prenez la mèche de passage en millimètres. Ne la remplacez pas par une lettre ou une fraction."
       :" Pull the clearance drill in millimetres. Do not substitute a letter or a fraction bit.";
   }
   sub+=pitchNote(hit);
@@ -742,13 +745,14 @@ function renderOring(){
     rows=near.slice(0,1);
   }
   const shown=rows.slice(0,60);
-  const more=rows.length>shown.length?`<p class="meta">${rows.length} ${tr("tailles —","sizes —")} ${shown.length} ${tr("affichées. Affinez l'épaisseur, le trou ou le dash.","shown. Narrow it with thickness, hole or dash.")}</p>`:"";
+  const more=rows.length>shown.length?`<p class="meta">${rows.length} ${tr("tailles,","sizes,")} ${shown.length} ${tr("affichées. Affinez la section, l'ID ou le dash.","shown. Narrow it with section, ID or dash.")}</p>`:"";
   document.getElementById("otable").innerHTML=pick+more+"<tr><th>dash <button class=\"help\" data-help=\"dash\">?</button></th><th>ID po <button class=\"help\" data-help=\"id\">?</button></th><th>OD po <button class=\"help\" data-help=\"odring\">?</button></th><th>CS po <button class=\"help\" data-help=\"cs\">?</button></th><th>ID mm</th></tr>"+shown.map(o=>`<tr><td>-${o[0]}</td><td>${o[1].toFixed(3)}</td><td>${odOf(o).toFixed(3)}</td><td>${o[2].toFixed(3)}</td><td>${(o[1]*IN).toFixed(2)}</td></tr>`).join("");
   const top=shown[0];
   if(!top){setAnswer("oringbig","—",AKPlain.emptyHint("oring", lang));return;}
+  const odIn=odOf(top);
   setAnswer("oringbig","dash "+top[0], tr(
-    "Sors l'O-ring dash "+top[0]+" (trou "+top[1].toFixed(3)+" po · "+(top[1]*IN).toFixed(2)+" mm, épaisseur "+top[2].toFixed(3)+" po).",
-    "Pull O-ring dash "+top[0]+" (hole "+top[1].toFixed(3)+" in · "+(top[1]*IN).toFixed(2)+" mm, thickness "+top[2].toFixed(3)+" in)."
+    "Joint dash "+top[0]+" : ID "+top[1].toFixed(3)+" po ("+(top[1]*IN).toFixed(2)+" mm), section "+top[2].toFixed(3)+" po, OD "+odIn.toFixed(3)+" po.",
+    "Pull O-ring dash "+top[0]+" : ID "+top[1].toFixed(3)+" in ("+(top[1]*IN).toFixed(2)+" mm), section "+top[2].toFixed(3)+" in, OD "+odIn.toFixed(3)+" in."
   ));
 }
 function kindOf(f){const s=(f.family||"").toUpperCase();if(s.includes("ORFS"))return "orfs";if(s.includes("NPT"))return "npt";if(s.includes("ORB"))return "orb";if(s.includes("JIC"))return "jic";return "jic";}
@@ -757,7 +761,7 @@ function renderFits(){
   const q=document.getElementById("fq").value.trim().toLowerCase();
   const tokens=q.split(/[\s,;+/]+/).map(t=>t.trim()).filter(Boolean);
   if(!tokens.length && !fitFam && !browseAll){
-    document.getElementById("fits").innerHTML=`<p class="lead">${tr("Exemple : écris 2404, ou pèse sur JIC.","Example: type 2404, or press JIC.")}</p>`;
+    document.getElementById("fits").innerHTML=`<p class="lead">${tr("Entrez un numéro, par exemple 2404, ou choisissez une famille.","Type a number, for example 2404, or pick a family.")}</p>`;
     return;
   }
   const rows=fittings.filter(f=>{
@@ -786,7 +790,7 @@ function showTab(tab){
     if(routes) routes.hidden=false;
     if(boltq) boltq.hidden=true;
     if(fitq) fitq.hidden=true;
-    askTitle("T'as quoi en main?","What have you got?");
+    askTitle("Outils d'atelier","Shop tools");
   }
   const bench=tab==="bench";
   const show=bench?new Set(["desk","convert","clear","tap","oring","fit"]):new Set([tab]);
@@ -809,6 +813,67 @@ function openRoute(go){
   if(go==="back"||go==="start"){showTab("start");window.scrollTo(0,0);return;}
   showTab(go);
   window.scrollTo(0,0);
+}
+function selectThread(q){
+  const typed=String(q||"").trim();
+  const alias=(AKPlain.COMMON_TAPS||[]).find(t=>t.label.toLowerCase()===typed.toLowerCase()||t.name.toLowerCase()===typed.toLowerCase().replace(/x/gi,"×"));
+  const tables={UNC,UNF,MET,NPT,BSPP};
+  const name=alias?alias.name:typed.replace(/\s+/g,"").replace(/x/gi,"×");
+  const order=alias?[alias.family]:["UNC","UNF","MET","NPT","BSPP"];
+  for(const f of order){
+    const rows=tables[f]||[];
+    const idx=rows.findIndex(r=>r[0].toLowerCase()===name.toLowerCase()||r[0].toLowerCase().startsWith(name.toLowerCase()));
+    if(idx<0) continue;
+    family=f;
+    paintFams();
+    document.getElementById("thread").innerHTML="";
+    renderTap();
+    document.getElementById("thread").value=String(idx);
+    renderTap();
+    return true;
+  }
+  return false;
+}
+function jumpTo(raw){
+  const q=String(raw||"").trim();
+  if(!q) return;
+  const s=q.toLowerCase();
+  const go=tab=>{showTab(tab);window.scrollTo(0,0);};
+  const named={
+    "identification de raccord":"desk","tarauds et mèches":"tap","trous de passage":"clear",
+    "joints toriques (as568)":"oring","convertisseur po / mm":"convert","catalogue raccords":"fit","calibre de mèches":"drill"
+  };
+  if(named[s]) return go(named[s]);
+  if(/passage|clearance|dégagement|degagement/.test(s)) return go("clear");
+  if(/joint|o-?ring|torique|as568/.test(s)){
+    const d=s.match(/\b(\d{3})\b/);
+    if(d){document.getElementById("oq").value=d[1];renderOring();}
+    return go("oring");
+  }
+  if(/^\d{3}$/.test(s) && ORINGS.some(o=>o[0]===s)){
+    document.getElementById("oq").value=s;renderOring();return go("oring");
+  }
+  if(/catalogue|\bbride\b|\bbouchon\b/.test(s) || /^(jic|orfs|npt|orb|90)$/.test(s)){
+    document.getElementById("fq").value=q;renderFits();return go("fit");
+  }
+  if(/^\d{4,5}[a-z0-9-]*$/i.test(s)){
+    document.getElementById("fq").value=q;renderFits();return go("fit");
+  }
+  if(AKPlain.looksLikeThread(q) || /^m\s*\d/i.test(q)){
+    go("tap");selectThread(q);return;
+  }
+  if(/convert|pouce|millim|fraction|po\s*\/\s*mm/.test(s)) return go("convert");
+  if(/calibre|lettre|foret|forêt/.test(s)) return go("drill");
+  if(/identification|raccord|fitting/.test(s)) return go("desk");
+  if(/taraud/.test(s)) return go("tap");
+  if(/^\d+([.,]\d+)?$/.test(s)){
+    document.getElementById("od").value=q.replace(",",".");renderOd();return go("desk");
+  }
+}
+const jumpEl=document.getElementById("jump");
+if(jumpEl){
+  jumpEl.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();jumpTo(jumpEl.value);}});
+  jumpEl.addEventListener("change",()=>jumpTo(jumpEl.value));
 }
 document.getElementById("start").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;openRoute(b.dataset.go);});
 document.body.addEventListener("click",e=>{const b=e.target.closest(".backhome");if(!b)return;showTab("start");window.scrollTo(0,0);});
@@ -841,7 +906,7 @@ function paintLex(){
 }
 function paintFitFams(){
   const all=tr("tous","all");
-  document.getElementById("fitfams").innerHTML=`<button class="${fitFam?"":"on"}" data-f="">${all}</button>`+fitFamilies.map(f=>`<button data-f="${f}" class="${f===fitFam?"on":""}">${f}</button>`).join("");
+  document.getElementById("fitfams").innerHTML=`<button class="${!fitFam&&browseAll?"on":""}" data-f="">${all}</button>`+fitFamilies.map(f=>`<button data-f="${f}" class="${f===fitFam?"on":""}">${f}</button>`).join("");
 }
 paintFams();
 paintTapCommon();
@@ -991,6 +1056,8 @@ document.getElementById("fq").oninput=renderFits;
 function applyLang(){
   document.getElementById("lang").textContent=lang==="fr"?"EN":"FR";
   document.querySelectorAll("[data-fr]").forEach(el=>{if(el.dataset.fr)el.textContent=lang==="fr"?el.dataset.fr:el.dataset.en;});
+  const jump=document.getElementById("jump");
+  if(jump) jump.placeholder=lang==="en"?"1/4-20, M10, 214, JIC":"1/4-20, M10, 214, JIC";
   paintFams();paintTapCommon();paintQuick();paintCs();paintLex();paintFitFams();
 }
 document.getElementById("lang").onclick=()=>{lang=lang==="fr"?"en":"fr";localStorage.setItem("ak-lang",lang);applyLang();renderDesk();renderOd();renderTap();renderDrillFind();renderClearance();renderOring();renderFits();};
@@ -1000,24 +1067,24 @@ if(localStorage.getItem("ak-guide")==="off") document.getElementById("guide").hi
 const HELP={
  od:{fr:{t:"Mesurer",b:"Mâle : le vernier dehors, sur les premiers filets. Femelle : dedans, dans l'ouverture. Mesure pas dans le fond du filet. Exemple : 0.562 po."},en:{t:"Measuring",b:"Male: caliper outside, on the first threads. Female: inside the opening. Don't measure in the thread groove. Example: 0.562 in."}},
  sex:{fr:{t:"Mâle ou femelle",b:"Mâle : le filet est dehors. Femelle : le filet est dedans, écrou ou port. Un boyau a souvent une femelle droite NPSM, pas une femelle NPT."},en:{t:"Male or female",b:"Male: the thread is outside. Female: the thread is inside, a nut or a port. A hose often has a straight NPSM female, not an NPT female."}},
- tpi:{fr:{t:"Filets",b:"Compte les filets sur un pouce. 18 ou 20. C'est pas la grosseur. Si tu sais pas, laisse vide."},en:{t:"Threads",b:"Count the threads in one inch. 18 or 20. That's not the size. If you don't know, leave it empty."}},
- said:{fr:{t:"Taille demandée",b:"Un 1/2 po, ça peut être le boyau ou le filet. C'est pas le même fitting. Regarde le bout, pis choisis."},en:{t:"Size given",b:"1/2 in can be the hose or the thread. Not the same fitting. Check the nose, then pick."}},
+ tpi:{fr:{t:"Filets",b:"Comptez les filets sur un pouce. 18 ou 20. Ce n'est pas le diamètre. Laissez vide si le pas n'est pas connu."},en:{t:"Threads",b:"Count the threads in one inch. 18 or 20. That is not the diameter. Leave it empty if you don't know."}},
+ said:{fr:{t:"Taille demandée",b:"Un 1/2 po peut être le boyau ou le filetage. Ce n'est pas le même raccord. Vérifiez le nez, puis choisissez."},en:{t:"Size given",b:"1/2 in can be the hose or the thread. Not the same fitting. Check the nose, then pick."}},
  end:{fr:{t:"Le bout",b:"Pointu : JIC. Plat avec un O-ring : ORFS. En cône qui serre en vissant : NPT. Droit, O-ring à la base : ORB."},en:{t:"The nose",b:"Pointed: JIC. Flat with an O-ring: ORFS. Taper that tightens as you screw: NPT. Straight, O-ring at the base: ORB."}},
  convert:{fr:{t:"po, mm, pieds",b:"25,4 mm = 1 pouce. 12 pouces = 1 pied. Écris mm, pouces ou pieds : le reste suit."},en:{t:"in, mm, feet",b:"25.4 mm = 1 inch. 12 inches = 1 foot. Type mm, inches or feet: the rest follows."}},
  clear:{fr:{t:"Trou de passage",b:"La vis passe, sans filet. Le chiffre sur la vis (1/4, M10) c'est pas la mèche. Serré : peu de jeu. Normal : le choix habituel. Large : plus de jeu. UNC et UNF de la même grosseur, même trou. NPT et BSP, c'est pas ici."},en:{t:"Clearance hole",b:"The bolt passes through, no thread. The number on the bolt (1/4, M10) is not the drill. Close: little play. Normal: the usual choice. Loose: more play. UNC and UNF of the same size share the hole. NPT and BSP are not here."}},
  tap:{fr:{t:"Avant le taraud",b:"Le taraud (tap) coupe le filet dans un trou plus petit que la vis. Le pas change la mèche : 1/4-20 prend #7, 1/4-28 prend #3. Le trou de passage est le même pour les deux : 9/32, jeu normal."},en:{t:"Before the tap",b:"The tap cuts the thread in a hole smaller than the bolt. Pitch changes the bit: 1/4-20 takes #7, 1/4-28 takes #3. The clearance hole is the same for both: 9/32 at a normal fit."}},
- threadname:{fr:{t:"1/4-20",b:"1/4, c'est la grosseur de la vis. 20, c'est les filets sur un pouce. C'est pas le nom de la mèche, pis c'est pas le trou de passage."},en:{t:"1/4-20",b:"1/4 is the bolt size. 20 is threads per inch. Not the drill name, and not the clearance hole."}},
+ threadname:{fr:{t:"1/4-20",b:"1/4 est le diamètre de la vis. 20 est le nombre de filets par pouce. Ce n'est ni le nom de la mèche, ni le trou de passage. Le pas change la mèche : 1/4-20 prend #7, 1/4-28 prend #3."},en:{t:"1/4-20",b:"1/4 is the bolt size. 20 is threads per inch. Not the drill name, and not the clearance hole. Pitch changes the drill: 1/4-20 takes #7, 1/4-28 takes #3."}},
  pct:{fr:{t:"75 %",b:"Perce pas aussi gros que la vis. 75 %, c'est le trou d'habitude avant le taraud. Plus gros, le filet est faible. Plus petit, le taraud casse. Ça donne pas le trou de passage."},en:{t:"75%",b:"Don't drill as big as the bolt. 75% is the usual hole before the tap. Bigger, the thread is weak. Smaller, the tap breaks. This is not the clearance hole."}},
  fams:{fr:{t:"Les familles",b:"Gros : UNC. Fin : UNF. Métrique : M6, M8, M10x1.5. Pipe NPT et BSP : juste pour tarauder. Pas un trou de passage."},en:{t:"Families",b:"Coarse: UNC. Fine: UNF. Metric: M6, M8, M10x1.5. NPT and BSP pipe: for tapping only. Not a clearance hole."}},
  drill:{fr:{t:"Les mèches",b:"Une mèche (drill) peut être une lettre, un numéro ou une fraction, comme 5/32 ou 0.250 po. Pour un taraud, ouvre Tarauds. Pour une vis qui passe, ouvre Passage."},en:{t:"Drills",b:"A drill can be a letter, a number or a fraction, like 5/32 or 0.250 in. For a tap, open Taps. For a bolt that passes through, open Clearance."}},
  letter:{fr:{t:"Lettres",b:"De A à Z. A est plus petite que Z."},en:{t:"Letters",b:"From A to Z. A is smaller than Z."}},
  number:{fr:{t:"Numéros",b:"De 1 à 80. Plus le numéro est gros, plus la mèche est petite. #7, c'est avant de tarauder un 1/4-20. #3, c'est pour un 1/4-28. Ni un ni l'autre, c'est le trou de passage."},en:{t:"Numbers",b:"From 1 to 80. Bigger number, smaller drill. #7 is before tapping 1/4-20. #3 is for 1/4-28. Neither is the clearance hole."}},
- oring:{fr:{t:"O-ring",b:"Mesure l'épaisseur (section, CS) en premier, pis le trou (ID). OD = ID + 2×CS. Le dash, c'est pas la grosseur du boyau. 214, c'est un exemple courant."},en:{t:"O-ring",b:"Measure the thickness (CS) first, then the hole (ID). OD = ID + 2×CS. The dash is not the hose size. 214 is a common example."}},
+ oring:{fr:{t:"Joint torique",b:"Mesurez d'abord la section (CS), puis le diamètre intérieur (ID). OD = ID + 2×CS. Le dash n'est pas le diamètre du boyau. 214 est un exemple courant."},en:{t:"O-ring",b:"Measure the cross-section (CS) first, then the inside diameter (ID). OD = ID + 2×CS. The dash is not the hose size. 214 is a common example."}},
  fit:{fr:{t:"Numéro",b:"2404, c'est le numéro du fitting. Plusieurs mots : JIC et 90 doivent être les deux sur la fiche. Bouchon trouve aussi plug. Le dessin dit droit, coude ou T."},en:{t:"Number",b:"2404 is the fitting number. Several words: JIC and 90 both have to be on the card. Bouchon also finds plug. The picture shows straight, elbow or tee."}},
- dash:{fr:{t:"dash",b:"C'est le numéro du O-ring, comme 214. C'est pas la grosseur du boyau."},en:{t:"dash",b:"The O-ring number, like 214. Not the hose size."}},
+ dash:{fr:{t:"dash",b:"Numéro AS568 du joint, par exemple 214. Ce n'est pas le diamètre du boyau."},en:{t:"dash",b:"The AS568 number, like 214. Not the hose size."}},
  id:{fr:{t:"ID",b:"ID, c'est le trou au milieu du O-ring. Exemple : 0.984 po."},en:{t:"ID",b:"ID is the hole in the middle of the O-ring. Example: 0.984 in."}},
  cs:{fr:{t:"Section",b:"CS, c'est l'épaisseur du rond. 0.070 po, c'est mince. 0.139 po (1/8), c'est courant sur les boyaux."},en:{t:"Section",b:"CS is the ring thickness. 0.070 in is thin. 0.139 in (1/8) is common on hoses."}},
- odring:{fr:{t:"OD",b:"OD, c'est le dehors du O-ring. OD = ID + 2×CS. Exemple : 1.262 po. Pratique pour checker au vernier."},en:{t:"OD",b:"OD is the outside of the O-ring. OD = ID + 2×CS. Example: 1.262 in. Handy to check with a caliper."}}
+ odring:{fr:{t:"OD",b:"OD est le diamètre extérieur du joint. OD = ID + 2×CS. Exemple : 1.262 po. Utile au pied à coulisse."},en:{t:"OD",b:"OD is the outside diameter of the O-ring. OD = ID + 2×CS. Example: 1.262 in. Useful with a caliper."}}
 };
 document.body.addEventListener("click",e=>{
   const b=e.target.closest(".help");
@@ -1043,7 +1110,9 @@ document.getElementById("od").addEventListener("input",renderOd);
 document.getElementById("tpi").addEventListener("input",renderOd);
 document.getElementById("odunit").onclick=e=>{const b=e.target.closest("button");if(!b)return;odUnit=b.dataset.u;document.querySelectorAll("#odunit button").forEach(x=>x.classList.toggle("on",x===b));renderOd();};
 document.getElementById("sex").onclick=e=>{const b=e.target.closest("button");if(!b)return;sex=b.dataset.s;document.querySelectorAll("#sex button").forEach(x=>x.classList.toggle("on",x===b));renderOd();renderDesk();};
-document.getElementById("odhits").addEventListener("change",e=>{if(e.target.id!=="odpick")return;const e2=window.__odlist[+e.target.value];if(!e2)return;document.getElementById("odgive").textContent=`${e2.sex==="F"?"femelle":"mâle"} ${e2.fam} ${e2.dash}`;e.target.parentElement.querySelectorAll("article").forEach(n=>n.remove());e.target.insertAdjacentHTML("afterend",cardEnd(e2));lockIfNeeded();});
+document.getElementById("odhits").addEventListener("change",e=>{if(e.target.id!=="odpick")return;const e2=window.__odlist[+e.target.value];if(!e2)return;setAnswer("odgive",(e2.sex==="F"?"femelle":"mâle")+" "+e2.fam+" "+e2.dash,tr("Filetage "+e2.thread+". Vérifiez le nez avant de sortir la pièce.","Thread "+e2.thread+". Check the nose before you pull the part."));e.target.parentElement.querySelectorAll("article").forEach(n=>n.remove());e.target.insertAdjacentHTML("afterend",cardEnd(e2));lockIfNeeded();});
+document.getElementById("cleartable").onclick=e=>{const row=e.target.closest("tr");if(!row||!row.dataset.key)return;document.getElementById("clearsize").value=row.dataset.key;renderClearance();};
+document.getElementById("tapq").addEventListener("input",renderTap);
 document.getElementById("otable").addEventListener("change",e=>{if(e.target.id!=="opick")return;document.getElementById("oq").value=e.target.value;renderOring();});
 document.getElementById("fits").addEventListener("change",e=>{if(e.target.id!=="fpick")return;document.getElementById("fq").value=e.target.value;renderFits();});
 document.getElementById("drillcols").addEventListener("click",e=>{const b=e.target.closest("#dpick button");if(!b||!b.dataset.v)return;dUnit="po";document.getElementById("dsize").value=b.dataset.v;renderDrillFind();});
@@ -1083,7 +1152,7 @@ function trialNote(){
   }
   if(off) off.hidden=true;
   if(proNote) proNote.hidden=state!=="pro";
-  if(state==="pro"){n.textContent=fr?"T'es abonné. Le mode hors ligne est inclus.":"You're subscribed. Offline mode is included.";return;}
+  if(state==="pro"){n.textContent=fr?"Abonnement actif. Le mode hors ligne est inclus.":"Subscription active. Offline mode is included.";return;}
   if(state==="empty"){n.textContent=fr?"Essai de 30 jours. Ça part à ta première recherche.":"30-day trial. It starts at your first search.";return;}
   if(state==="expired"){n.textContent="";return;}
   const start=Number(localStorage.getItem("ak-trial")||0);
@@ -1108,6 +1177,8 @@ function lockIfNeeded(){
   if(tapsub) [...tapsub.childNodes].forEach(n=>{if(n.nodeType===3) n.textContent="";});
   const taptable=document.getElementById("taptable");
   if(taptable) taptable.innerHTML="";
+  const cleartable=document.getElementById("cleartable");
+  if(cleartable) cleartable.innerHTML="";
   document.querySelectorAll("#deskcols .v, #odhits .k, #odhits .v").forEach(n=>{n.textContent=lockedShort();});
   const odpick=document.getElementById("odpick");
   if(odpick) odpick.innerHTML=`<option>${lockedShort()}</option>`;

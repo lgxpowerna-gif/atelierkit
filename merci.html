@@ -3,15 +3,15 @@
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body><main>
-<h1 id="t">On vérifie le paiement</h1>
-<p id="m">On parle à Stripe. Ça s'ouvre pas si l'adresse est inventée.</p>
+<h1 id="t">Vérification du paiement</h1>
+<p id="m">Confirmation auprès de Stripe. Une adresse inventée ne déverrouille pas l'outil.</p>
 <p><a href="/">Retour</a></p>
 <script>
 const session=new URLSearchParams(location.search).get("session_id");
 const t=document.getElementById("t"), m=document.getElementById("m");
 if(!session){
-  t.textContent="Paiement pas confirmé";
-  m.textContent="Reviens par la page Stripe après avoir payé.";
+  t.textContent="Paiement non confirmé";
+  m.textContent="Revenez par la page Stripe après le paiement.";
 }else{
   fetch("/api/verify?session_id="+encodeURIComponent(session))
     .then(r=>r.json().then(j=>({ok:r.ok,j})))
@@ -20,17 +20,17 @@ if(!session){
         localStorage.setItem("ak-pro","oui");
         localStorage.setItem("ak-session",session);
         t.textContent="Paiement confirmé";
-        m.textContent="C'est ouvert sur cet appareil.";
+        m.textContent="L'accès est ouvert sur cet appareil.";
         setTimeout(()=>location.href="/",800);
       }else if(j.reason==="stripe-key-missing"){
         t.textContent="Paiement reçu, confirmation en attente";
-        m.textContent="La clé Stripe est pas encore branchée. Ça s'ouvre pas tant que c'est pas fait.";
+        m.textContent="La clé Stripe n'est pas encore branchée. L'accès reste fermé tant que la confirmation n'est pas faite.";
       }else{
-        t.textContent="Paiement pas confirmé";
-        m.textContent="Stripe a pas confirmé. Ça reste fermé.";
+        t.textContent="Paiement non confirmé";
+        m.textContent="Stripe n'a pas confirmé. L'accès reste fermé.";
       }
     })
-    .catch(()=>{ t.textContent="On peut pas vérifier"; m.textContent="Réessaie dans une minute."; });
+    .catch(()=>{ t.textContent="Vérification impossible"; m.textContent="Réessayez dans une minute."; });
 }
 </script>
 </main></body></html>

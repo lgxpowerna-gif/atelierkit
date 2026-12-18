@@ -118,6 +118,8 @@ function layout(page, pages) {
 <meta property="og:image" content="${SITE}/icons/icon-512.png">
 <link rel="stylesheet" href="/guides/guide.css">
 <script type="application/ld+json">${jsonLd(page)}</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header>
@@ -184,7 +186,7 @@ add({
   ],
   body: `<p class="answer"><span>Réponse</span>Prends la mèche #7 (0.201 po · ${q14.mm} mm), puis taraude 1/4-20.</p>
 <p class="lead">La mèche pour taraud 1/4-20, à 75 % de filet, calcule à <strong>0.201 po</strong> (${q14.mm} mm). Au tiroir, c'est la <strong>#7</strong> (0.201 po). Le 1/4, c'est la grosseur de la vis. Le 20, c'est les filets par pouce.</p>
-<p>Le filet fin 1/4-28, c'est pas la même mèche : calcul ${q1428.po} po, mèche <strong>#3</strong>. Le trou de passage d'une vis 1/4 po, jeu normal, c'est 9/32 po. Taraude pas un trou de 9/32.</p>
+<p>Le filet fin 1/4-28, c'est pas la même mèche : calcul ${q1428.po} po, mèche <strong>#3</strong>. Le trou de passage d'une vis 1/4 po, jeu normal, c'est 9/32 po. Ne pas tarauder un trou de 9/32.</p>
 ${table(["Taraud", "Calcul 75 %", "Mèche du tiroir"], UNC.slice(0, 5).map((r) => {
     const t = tapInch[r[0]];
     return [r[0], t.po + " po", t.shop];
@@ -241,7 +243,7 @@ add({
     { q: "Un 1/2 po, c'est quel fitting ?", a: "Souvent le boyau 1/2, dash -8, filet JIC 3/4-16. Le 1/2 NPT est plus gros, environ 0.84 po dehors." }
   ],
   body: `<p class="answer"><span>Réponse</span>Regarde le bout. Pointu = JIC. Plat avec un O-ring = ORFS. Cône = NPT. Droit + joint sur la face = BSPP.</p>
-<p class="lead">Pour identifier un raccord hydraulique, t'as pas besoin du numéro Parker. Cet outil pour identifier les fittings hydrauliques part de ce que t'as dans la main : mâle ou femelle, mesure sur le filet, puis le bout.</p>
+<p class="lead">Pour identifier un raccord hydraulique, le numéro Parker n'est pas nécessaire. L'outil part de la pièce en main : mâle ou femelle, mesure sur le filet, puis le nez.</p>
 <ul>
 <li><strong>JIC 37°</strong> : nez pointu, comme un chapeau. Pas de caoutchouc sur le nez.</li>
 <li><strong>ORFS</strong> : face plate, O-ring dans la face. Ça visse pas sur un JIC.</li>
@@ -292,7 +294,7 @@ add({
 <li><strong>Droit ou cône.</strong> NPT et BSPT sont en cône. BSPP (filet G) est droit : tu peux le tourner sans que ça coince de plus en plus.</li>
 <li><strong>Où ça scelle.</strong> NPT : dans les filets (téflon ou pâte). BSPP : un joint plat ou un bonded seal sur la face.</li>
 </ol>
-<p>Si t'as un doute, mesure dehors sur le filet et ouvre l'outil. Invente pas le filet.</p>`
+<p>En cas de doute, mesurez le diamètre extérieur sur le filet et ouvrez l'outil. N'inventez pas le filetage.</p>`
 });
 
 add({
@@ -402,7 +404,7 @@ add({
     { q: "Quel trou pour qu'une vis M8 passe ?", a: "9 mm en jeu normal. C'est le choix habituel si on t'a rien dit." },
     { q: "Je peux tarauder un trou de 9 mm en M8 ?", a: "Non. Pour tarauder M8×1.25, perce 6.8 mm. 9 mm, la vis passe, elle tient pas en filet." }
   ],
-  body: `<p class="answer"><span>Réponse</span>Prends la mèche 9 mm. La vis M8 passe. Taraude pas ce trou. Jeu normal, choix habituel.</p>
+  body: `<p class="answer"><span>Réponse</span>Prends la mèche 9 mm. La vis M8 passe. Ne pas tarauder ce trou. Jeu normal, choix habituel.</p>
 <p class="lead">Le trou de passage (clearance) pour vis M8, série moyenne ISO 273 : <strong>${m8.normal.drill}</strong>. Serré : <strong>${m8.close.drill}</strong>. Large : <strong>${m8.loose.drill}</strong>.</p>
 <p>La mèche de taraud, c'est plus petit : M8×1.25 → ${tapMet["M8×1.25"]} mm. Mélange pas les deux jobs.</p>
 ${table(["Jeu", "Mèche"], [["serré", m8.close.drill], ["normal", m8.normal.drill], ["large", m8.loose.drill]])}
@@ -421,7 +423,7 @@ add({
     { q: "Dégagement, passage, clearance : c'est pareil ?", a: "Oui, au comptoir. Un trou plus grand que la vis, sans filet, pour qu'elle passe." },
     { q: "Quel jeu je prends ?", a: "Normal, si on t'a rien dit. Serré si les pièces sont percées ensemble. Large s'il y a de la peinture ou du jeu à rattraper." }
   ],
-  body: `<p class="answer"><span>Réponse</span>M8 normal : 9 mm. M10 normal : 11 mm. Vis 1/4 po normal : 9/32 po. Taraude pas ces trous.</p>
+  body: `<p class="answer"><span>Réponse</span>M8 normal : 9 mm. M10 normal : 11 mm. Vis 1/4 po normal : 9/32 po. Ne pas tarauder ces trous.</p>
 <p class="lead">Diamètre trou de dégagement, clearance hole chart métrique et en pouces. Jeu normal (ISO 273 moyenne, ASME B18.2.8 normal). Extrait :</p>
 ${table(["Vis", "Serré", "Normal", "Large"], [
     ["M6", m6.close.drill, m6.normal.drill, m6.loose.drill],
@@ -455,8 +457,8 @@ ${table(["Taraud NPT", "Mèche", "po"], NPT.map((r) => [r[0], r[1], r[2] + " po"
 
 add({
   slug: "orfs-vs-jic",
-  h1: "ORFS vs JIC : lequel t'as en main",
-  title: "ORFS vs JIC : lequel t'as en main | AtelierKit",
+  h1: "ORFS vs JIC : face plate ou siège 37°",
+  title: "ORFS vs JIC : face plate ou siège 37° | AtelierKit",
   description: "Raccord ORFS vs JIC : JIC a un nez pointu à 37°. ORFS a une face plate avec un O-ring. Le -6 JIC et le -4 ORFS ont le même filet 9/16-18.",
   hash: "fitting",
   cta: "Regarde le bout dans l'outil — essai de 30 jours",
@@ -516,7 +518,7 @@ add({
 <li>Pouces : 1/4-20 → #7, 0.201 po. Le fin 1/4-28 → #3.</li>
 <li>Pipe NPT : autre charte. 1/4 NPT → 7/16 po. Pas le calcul du bolt.</li>
 </ul>
-<p>Le trou de passage, c'est l'autre job : la vis traverse, tu taraude pas. M8 normal = 9 mm. 1/4 po normal = 9/32 po.</p>`
+<p>Le trou de passage est l'autre opération : la vis traverse. Ne pas tarauder. M8 normal = 9 mm. 1/4 po normal = 9/32 po.</p>`
 });
 
 add({
@@ -550,7 +552,7 @@ add({
     { q: "ORFS et JIC, c'est le même type ?", a: "Non. JIC est pointu à 37°. ORFS est plat avec un O-ring dans la face." }
   ],
   body: `<p class="answer"><span>Réponse</span>Cinq types au comptoir : JIC, ORFS, NPT, BSPP, ORB. Le bout les sépare.</p>
-<p class="lead">Quel raccord hydraulique type t'as en main? Le nom sur le boyau ne suffit pas. Voici les types qu'on voit tout le temps.</p>
+<p class="lead">Quel type de raccord est en main? Le nom sur le boyau ne suffit pas. Voici les types courants.</p>
 <ul>
 <li><strong>JIC 37°</strong> : nez pointu, filet droit, siège à 37°.</li>
 <li><strong>ORFS</strong> : face plate, O-ring dans la face.</li>
@@ -567,7 +569,7 @@ add({
   title: "Outil pour magasinier d'usinage — AtelierKit",
   description: "Outil magasinier usinage : quelle mèche pour le taraud, quel trou de passage, quel fitting, quel O-ring. Essai de 30 jours, en français de shop.",
   hash: "fitting",
-  cta: "Pars de la pièce que t'as en main",
+  cta: "Partir de la pièce en main",
   related: ["identifier-raccord-hydraulique", "percage-avant-taraudage", "tableau-as568", "trou-degagement"],
   faq: [
     { q: "Ça remplace le catalogue ?", a: "Pour la question du comptoir, oui : mèche, passage, fitting, O-ring. Les dessins de séries sont dans l'outil." },
@@ -579,7 +581,7 @@ add({
 <li><a href="/guides/identifier-raccord-hydraulique">J'ai un raccord, c'est quoi?</a></li>
 <li><a href="/guides/meche-taraud-m8">Quelle mèche pour un taraud M8?</a> 6.8 mm.</li>
 <li><a href="/guides/meche-taraud-1-4-20">Quelle mèche pour un 1/4-20?</a> #7.</li>
-<li><a href="/guides/trou-passage-vis-m8">Quel trou pour une vis M8?</a> 9 mm, et tu taraude pas.</li>
+<li><a href="/guides/trou-passage-vis-m8">Quel trou pour une vis M8?</a> 9 mm. Ne pas tarauder.</li>
 <li><a href="/guides/mesurer-joint-torique">Quel O-ring?</a> Mesure la section, puis le trou.</li>
 </ul>
 <p>L'essai dure 30 jours. Le mode hors ligne, c'est pour les abonnés.</p>`
@@ -633,6 +635,8 @@ const indexBody = `<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_CA">
 <link rel="stylesheet" href="/guides/guide.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <header>

@@ -1,9 +1,10 @@
 /* AtelierKit shell. Bump SW_VERSION to drop every previous cache.
    Network wins whenever it answers, so an open counter does not keep a stale copy. */
-var SW_VERSION = "ak-v1";
+var SW_VERSION = "ak-v2";
 var SHELL = [
   "/",
   "/index.html",
+  "/css/shell.css",
   "/js/holes.js",
   "/js/plain.js",
   "/js/offline.js",

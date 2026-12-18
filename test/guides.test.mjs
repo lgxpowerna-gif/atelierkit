@@ -115,7 +115,7 @@ test("clearance answers are the ISO drills, not the tap drills", () => {
   const page = read("trou-passage-vis-m8");
   assert.match(page.answer || page, /9 mm/);
   assert.match(page, /6\.8 mm/);
-  assert.match(page, /Taraude pas/);
+  assert.match(page, /Ne pas tarauder/);
   assert.match(page, /trou de passage \(clearance\) pour vis M8/i);
   const chart = read("trou-degagement");
   assert.match(chart, /11 mm/);
