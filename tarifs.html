@@ -1,37 +1,86 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AtelierKit — tarifs</title>
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AtelierKit — tarifs</title>
+<meta name="description" content="AtelierKit Pro : 9 $ par mois ou 79 $ par année. Essai de 30 jours. Mode hors ligne pour le comptoir.">
+<link rel="canonical" href="https://atelierkit.faitle.net/tarifs">
+<link rel="stylesheet" href="/css/shell.css">
 <style>
-body{font-family:system-ui,sans-serif;background:#f4f1ea;color:#1c1915;margin:0}
-main{max-width:760px;margin:32px auto;padding:28px;background:#fff;border-radius:16px}
-a{color:#8a5a12}
-.price{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
-article{border:1px solid #e4dccf;border-radius:14px;padding:16px}
-.btn{display:inline-block;background:#8a5a12;color:#fff;text-decoration:none;border-radius:8px;padding:10px 14px;font-weight:600}
-.muted{color:#6d655c}
-@media(max-width:640px){.price{grid-template-columns:1fr}}
-</style><script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+body{background:#e6ebf0}
+main{max-width:880px;margin:28px auto;padding:0 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.top a{color:#10151b;font-weight:700;text-decoration:none}
+h1{font-size:32px;letter-spacing:-.03em;margin:0 0 8px}
+.lead{color:#52606c;max-width:62ch}
+.grid{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:12px;margin-top:18px}
+article{background:#fff;border:1px solid #c5ced6;border-radius:12px;padding:16px}
+article.pro{background:#10151b;color:#f4f7fa;border-color:#10151b}
+article h2{margin:0 0 6px;font-size:16px}
+.amt{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:28px;font-variant-numeric:tabular-nums;margin:8px 0}
+article.pro .amt{color:#f5c542}
+ul{margin:8px 0 0;padding-left:1.1em}
+li{margin:6px 0}
+.btn{display:inline-block;margin-top:12px;background:#e6b325;color:#1a1404;text-decoration:none;border-radius:8px;padding:10px 14px;font-weight:750}
+.note{color:#52606c;font-size:13px;margin-top:16px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}h1{font-size:26px}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body><main>
-<p><a href="/">Retour</a></p>
-<h1>Combien ça coûte</h1>
-<p class="muted">L'essai gratuit dure 30 jours, dès ta première recherche. Après, les dessins et le po/mm restent gratuits. La réponse (mèche, fitting, O-ring) est pour les abonnés. Prix en dollars canadiens, avant taxes.</p>
+<body>
+<main>
+<p class="top"><a href="/">← AtelierKit</a><a href="/guides">Guides</a></p>
+<h1>Tarifs</h1>
+<p class="lead">L'essai gratuit dure 30 jours, dès la première recherche. Ensuite, le convertisseur po/mm et les photos du catalogue restent accessibles. Les réponses du comptoir — mèche, raccord, joint torique — sont réservées à l'abonnement. Prix en dollars canadiens, avant taxes.</p>
+<div class="grid">
+<article>
+<h2>Essai</h2>
+<p class="amt">30 jours</p>
+<p>Accès complet, en ligne, sur cet appareil.</p>
 <ul>
-<li>Les réponses au comptoir, tant que t'es abonné</li>
-<li>Mode hors ligne (installable)</li>
+<li>Identification de raccord</li>
+<li>Tarauds, passage, joints AS568</li>
+<li>Catalogue et convertisseur</li>
 </ul>
-<div class="price">
+</article>
+<article>
+<h2>Gratuit après l'essai</h2>
+<p class="amt">0 $</p>
+<p>Les outils de lecture restent ouverts.</p>
+<ul>
+<li>Convertisseur po / mm</li>
+<li>Photos du catalogue</li>
+<li>Guides techniques</li>
+</ul>
+</article>
+<article class="pro">
+<h2>Pro</h2>
+<p class="amt">9 $ <span style="font-size:15px;color:#d5dee6">/ mois</span></p>
+<p class="amt">79 $ <span style="font-size:15px;color:#d5dee6">/ année</span></p>
+<p>Deux mois de moins à l'année. Un seul paiement. Résiliable en tout temps pour le mensuel.</p>
+<ul>
+<li>Réponses au comptoir, tant que l'abonnement est actif</li>
+<li>Mode hors ligne (installable) sur les appareils du shop</li>
+</ul>
+</article>
+</div>
+<div class="price" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
 <article>
 <h2>Mensuel</h2>
 <p><b>9 $</b> CAD / mois</p>
-<p class="muted">Un shop. Tu peux arrêter quand tu veux.</p>
+<p class="note">Un atelier. Vous pouvez arrêter quand vous voulez.</p>
 <p><a class="btn" href="https://buy.stripe.com/4gMcN4bmegVmg3e5MfcfK0h?locale=fr">Continuer vers le paiement</a></p>
 </article>
 <article>
 <h2>Annuel</h2>
 <p><b>79 $</b> CAD / année</p>
-<p class="muted">Deux mois de moins. Un seul paiement.</p>
+<p class="note">Deux mois de moins. Un seul paiement.</p>
 <p><a class="btn" href="https://buy.stripe.com/fZu4gy4XQ6gIg3e4IbcfK0i?locale=fr">Continuer vers le paiement</a></p>
 </article>
 </div>
-<p class="muted">Après le paiement, Stripe te ramène ici et ça débarre sur cet appareil. Factures : <a href="https://facturepro.faitle.net">FacturePro</a>. Soumissions : <a href="https://tradequote.faitle.net">TradeQuote</a>.</p>
-</main></body></html>
+<p class="note">Après le paiement, Stripe ramène sur cet appareil et l'accès s'ouvre ici. Factures : <a href="https://facturepro.faitle.net">FacturePro</a>. Soumissions : <a href="https://tradequote.faitle.net">TradeQuote</a>.</p>
+</main>
+</body>
+</html>

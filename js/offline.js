@@ -6,7 +6,7 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.AKOffline = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
-  var SW_VERSION = "ak-v1";
+  var SW_VERSION = "ak-v2";
   var SW_URL = "/sw.js";
 
   function access(pro, onLine) {

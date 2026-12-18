@@ -1,12 +1,12 @@
 {
   "name": "AtelierKit",
   "short_name": "AtelierKit",
-  "description": "Au comptoir : quelle mèche prendre, quelle pièce sortir.",
+  "description": "Identification de raccord, tarauds, trous de passage, joints AS568, convertisseur po/mm.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#efeae2",
-  "theme_color": "#1c1915",
+  "background_color": "#e6ebf0",
+  "theme_color": "#10151b",
   "lang": "fr",
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },

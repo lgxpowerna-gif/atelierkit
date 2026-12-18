@@ -27,7 +27,7 @@ test("offline answers stay locked unless the subscription is valid", () => {
 });
 
 test("the service worker is versioned and caches the shell, not the payment API", () => {
-  assert.equal(O.SW_VERSION, "ak-v1");
+  assert.equal(O.SW_VERSION, "ak-v2");
   assert.match(sw, new RegExp("SW_VERSION = \"" + O.SW_VERSION + "\""));
   assert.match(sw, /\/fittings\.json/);
   assert.match(sw, /\/index\.html/);
@@ -46,11 +46,11 @@ test("the service worker is versioned and caches the shell, not the payment API"
 test("the page registers the worker only for subscribers and starts with one question", () => {
   assert.match(html, /AKOffline\.access/);
   assert.match(html, /AKOffline\.sync/);
-  assert.match(html, /T'as quoi en main/);
-  assert.match(html, /J'ai un raccord, c'est quoi/);
-  assert.match(html, /Quel O-ring il me faut/);
-  assert.match(html, /Quelle mèche pour ce taraud/);
-  assert.match(html, /Quel trou de passage pour ma vis/);
+  assert.match(html, /Identification de raccord/);
+  assert.match(html, /Joints toriques/);
+  assert.match(html, /Tarauds et mèches/);
+  assert.match(html, /Trous de passage/);
+  assert.equal(/T'as quoi en main|Pogne |tu taraude pas|trou du rond|dehors du rond|y'a pas de dessin/i.test(html), false);
   assert.match(html, /data-go="desk"/);
   assert.match(html, /data-go="tap"/);
   assert.match(html, /data-go="clear"/);
